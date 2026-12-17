@@ -1,9 +1,11 @@
 import { Text } from '@/components/Text';
 import { ButtonGroupDemo } from './ButtonGroupDemo';
+import { EmptyDemo } from './EmptyDemo';
 
 // Um exemplo por componente. Para incluir um novo, crie o arquivo em src/demos/ e acrescente aqui.
 const demos: { titulo: string; Exemplo: () => React.ReactNode }[] = [
-  { titulo: 'Button Group', Exemplo: ButtonGroupDemo }
+  { titulo: 'Button Group', Exemplo: ButtonGroupDemo },
+  { titulo: 'Empty', Exemplo: EmptyDemo }
 ];
 
 export function Demos() {
