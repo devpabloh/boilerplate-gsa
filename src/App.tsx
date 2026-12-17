@@ -1,5 +1,8 @@
+import { useState } from 'react';
+import { CircleAlert, Pencil, Search, Trash2, X } from 'lucide-react';
 import { Badge } from '@/components/Badge';
 import { Button } from '@/components/Button';
+import { ButtonIcon } from '@/components/ButtonIcon';
 import {
   Card,
   CardContent,
@@ -9,6 +12,10 @@ import {
   CardTitle
 } from '@/components/Card';
 import { Container } from '@/components/Container';
+import { Icon } from '@/components/Icons';
+import { InputText } from '@/components/InputText';
+import { Loading } from '@/components/Loading';
+import { Skeleton } from '@/components/Skeleton';
 import { Text } from '@/components/Text';
 
 export function App() {
@@ -104,6 +111,76 @@ export function App() {
           </Badge>
         </div>
       </section>
+
+      <section className="space-y-4">
+        <Text variant="secao">Ícones e botões de ícone</Text>
+        <div className="flex flex-wrap items-center gap-3">
+          <Icon icon={Search} />
+          <Icon icon={CircleAlert} label="Atenção" className="text-erro" />
+          <ButtonIcon icon={Pencil} aria-label="Editar projeto" />
+          <ButtonIcon icon={Trash2} variant="danger" aria-label="Excluir projeto" />
+          <ButtonIcon icon={X} size="sm" aria-label="Fechar" />
+          <Button variant="ghost">Botão ghost</Button>
+          <Button loading>Salvando</Button>
+        </div>
+      </section>
+
+      <section className="space-y-4">
+        <Text variant="secao">Campo de texto</Text>
+        <FormularioExemplo />
+      </section>
+
+      <section className="space-y-4">
+        <Text variant="secao">Carregamento</Text>
+        <Loading />
+        <Loading label="Carregando projetos..." showLabel />
+        <div aria-busy="true" className="max-w-sm space-y-3">
+          <span className="sr-only">Carregando card...</span>
+          <Skeleton className="h-6 w-48" />
+          <Skeleton className="h-4 w-full" />
+          <Skeleton className="h-4 w-3/4" />
+        </div>
+      </section>
     </Container>
+  );
+}
+
+function FormularioExemplo() {
+  const [erro, setErro] = useState<string>();
+  const [enviando, setEnviando] = useState(false);
+
+  function enviar(evento: React.FormEvent<HTMLFormElement>) {
+    evento.preventDefault();
+    const cpf = String(new FormData(evento.currentTarget).get('cpf') ?? '').replace(/\D/g, '');
+
+    if (cpf.length !== 11) {
+      setErro('CPF incompleto. Digite os 11 números.');
+      evento.currentTarget.querySelector<HTMLInputElement>('#cpf')?.focus();
+      return;
+    }
+
+    setErro(undefined);
+    setEnviando(true);
+    setTimeout(() => setEnviando(false), 1500);
+  }
+
+  return (
+    <form onSubmit={enviar} noValidate className="max-w-sm space-y-4">
+      <InputText
+        id="cpf"
+        name="cpf"
+        label="CPF"
+        inputMode="numeric"
+        autoComplete="off"
+        placeholder="000.000.000-00"
+        hint="Pode digitar com ou sem pontos."
+        error={erro}
+        required
+      />
+      <InputText name="apelido" label="Apelido" />
+      <Button type="submit" loading={enviando}>
+        Enviar cadastro
+      </Button>
+    </form>
   );
 }

@@ -20,6 +20,9 @@
   --color-foco: var(--foco);
   --color-contorno-suave: var(--color-outline-softest);
   --color-superficie-alt: var(--color-background-darker);
+  --color-marca-suave: var(--color-surface-primary-softest);
+  --color-borda-campo: var(--borda-campo);
+  --color-placeholder: var(--color-text-placeholder);
 
   /* Fundos de situação. Sobre eles, o texto é sempre text-conteudo */
   --color-sucesso-fundo: var(--color-background-feedback-success);
@@ -54,10 +57,18 @@
 :root {
   --foco: var(--color-light-blue-default);
   --root-font-size: 100%;
+
+  /* Borda de campo: a oficial (--color-outline-default) dá 1,45:1 no fundo claro e o campo
+     quase some. O mínimo para borda de componente é 3:1. Este cinza dá 3,27:1 e 4,33:1 no escuro. */
+  --borda-campo: #868b95;
 }
 
 .dark {
   --foco: var(--color-light-blue-softer);
+
+  /* Correção de contraste: o link oficial (#337fff) dá 3,96:1 no fundo escuro.
+     O tom mais claro da mesma escala dá 8,38:1. */
+  --color-text-link: var(--color-light-blue-softer);
 
   /* Correção de contraste: texto claro sobre o amarelo oficial (#927a10) dá 4,00:1,
      abaixo do mínimo de 4,5:1. Com o tom mais escuro da mesma escala, 8,49:1. */

@@ -1,4 +1,6 @@
 import { cva, type VariantProps } from 'class-variance-authority';
+import { LoaderCircle } from 'lucide-react';
+import { Icon } from '@/components/Icons';
 import { cn } from '@/utils/cn';
 
 const buttonVariants = cva(
@@ -7,11 +9,13 @@ const buttonVariants = cva(
     'disabled:cursor-not-allowed disabled:opacity-50',
   {
     variants: {
+      // `enabled:hover:` para o botão desabilitado não reagir ao mouse
       variant: {
-        primary: 'bg-marca text-sobre-marca hover:bg-marca-forte',
+        primary: 'bg-marca text-sobre-marca enabled:hover:bg-marca-forte',
         outline:
-          'border border-marca text-link bg-transparent hover:bg-marca-forte hover:text-sobre-marca',
-        danger: 'bg-perigo text-sobre-marca hover:bg-perigo-forte'
+          'border border-marca bg-transparent text-link enabled:hover:bg-marca-forte enabled:hover:text-sobre-marca',
+        danger: 'bg-perigo text-sobre-marca enabled:hover:bg-perigo-forte',
+        ghost: 'bg-transparent text-link enabled:hover:bg-marca-suave'
       },
       size: {
         sm: 'h-8 px-3 text-xs',
@@ -26,10 +30,34 @@ const buttonVariants = cva(
   }
 );
 
-type ButtonProps = React.ComponentProps<'button'> & VariantProps<typeof buttonVariants>;
+type ButtonProps = React.ComponentProps<'button'> &
+  VariantProps<typeof buttonVariants> & {
+    /** Desabilita o botão e mostra o indicador, para evitar envio duplicado. */
+    loading?: boolean;
+  };
 
-export function Button({ className, variant, size, type = 'button', ...props }: ButtonProps) {
+export function Button({
+  className,
+  variant,
+  size,
+  type = 'button',
+  loading = false,
+  disabled,
+  children,
+  ...props
+}: ButtonProps) {
   return (
-    <button type={type} className={cn(buttonVariants({ variant, size }), className)} {...props} />
+    <button
+      type={type}
+      disabled={disabled || loading}
+      aria-busy={loading || undefined}
+      className={cn(buttonVariants({ variant, size }), className)}
+      {...props}
+    >
+      {loading && (
+        <Icon icon={LoaderCircle} size="sm" className="animate-spin motion-reduce:animate-none" />
+      )}
+      {children}
+    </button>
   );
 }
