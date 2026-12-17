@@ -92,3 +92,76 @@
     color: var(--color-text-default);
   }
 }
+
+/*
+ * Slider: estiliza o <input type="range"> nativo. O trilho e o marcador são pseudo-elementos,
+ * com um nome para cada navegador (-webkit- no Chrome, Edge e Safari; -moz- no Firefox).
+ * --progresso vem do componente e define até onde o trilho fica preenchido.
+ */
+@layer components {
+  .slider {
+    --trilho: 0.375rem; /* 6px */
+    --marcador: 1.25rem; /* 20px */
+    appearance: none;
+    width: 100%;
+    height: 1.5rem; /* 24px de área de clique, o mínimo da WCAG 2.5.8 */
+    background: transparent;
+    cursor: pointer;
+  }
+  .slider:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  .slider:focus-visible {
+    outline: 2px solid var(--foco);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+
+  /* Trilho: preenchido com o azul até --progresso e cinza depois.
+     O cinza oficial (#e9ecef) dá 1,13:1 na página; a borda de campo dá 3,27:1. */
+  .slider::-webkit-slider-runnable-track {
+    height: var(--trilho);
+    border-radius: 9999px;
+    background: linear-gradient(
+      to right,
+      var(--color-text-link) var(--progresso, 0%),
+      var(--borda-campo) var(--progresso, 0%)
+    );
+  }
+  .slider::-moz-range-track {
+    height: var(--trilho);
+    border-radius: 9999px;
+    background: linear-gradient(
+      to right,
+      var(--color-text-link) var(--progresso, 0%),
+      var(--borda-campo) var(--progresso, 0%)
+    );
+  }
+
+  /* Marcador: a borda da cor da página o separa do trilho preenchido */
+  .slider::-webkit-slider-thumb {
+    appearance: none;
+    width: var(--marcador);
+    height: var(--marcador);
+    margin-top: calc((var(--trilho) - var(--marcador)) / 2); /* centraliza no trilho */
+    border: 3px solid var(--color-background-default);
+    border-radius: 9999px;
+    background: var(--color-text-link);
+    transition: transform 0.15s;
+  }
+  .slider::-moz-range-thumb {
+    width: var(--marcador);
+    height: var(--marcador);
+    border: 3px solid var(--color-background-default);
+    border-radius: 9999px;
+    background: var(--color-text-link);
+    transition: transform 0.15s;
+  }
+  .slider:enabled:hover::-webkit-slider-thumb {
+    transform: scale(1.15);
+  }
+  .slider:enabled:hover::-moz-range-thumb {
+    transform: scale(1.15);
+  }
+}

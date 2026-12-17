@@ -19,6 +19,7 @@ import { InputText } from '@/components/InputText';
 import { Loading } from '@/components/Loading';
 import { Skeleton } from '@/components/Skeleton';
 import { Text } from '@/components/Text';
+import { Slider } from '@/components/Slider';
 import { Tooltip } from '@/components/Tooltip';
 
 export function App() {
@@ -150,6 +151,11 @@ export function App() {
             <Button>Enviar para análise</Button>
           </Tooltip>
         </div>
+      </section>
+
+      <section className="space-y-4">
+        <Text variant="secao">Slider</Text>
+        <SliderExemplo />
       </section>
 
       <section className="space-y-4">
@@ -300,6 +306,40 @@ const colunas: Column<Projeto>[] = [
     )
   }
 ];
+
+function SliderExemplo() {
+  const [memoria, setMemoria] = useState(8);
+
+  return (
+    <div className="max-w-sm space-y-6">
+      <Slider
+        label="Armazenamento"
+        min={10}
+        max={500}
+        step={10}
+        defaultValue={100}
+        formatValue={(v) => `${v} GB`}
+        hint="Pode ser aumentado depois, mas não reduzido."
+        showLimits
+      />
+
+      <Slider
+        label="Memória da máquina virtual"
+        min={2}
+        max={64}
+        step={2}
+        value={memoria}
+        onValueChange={setMemoria}
+        formatValue={(v) => `${v} GB`}
+      />
+      <Text variant="apoio">
+        Valor controlado: {memoria} GB{memoria > 32 && ', acima de 32 GB precisa de aprovação.'}
+      </Text>
+
+      <Slider label="Processadores" min={1} max={16} defaultValue={4} disabled />
+    </div>
+  );
+}
 
 function TabelaExemplo() {
   const [estado, setEstado] = useState<'dados' | 'carregando' | 'vazio'>('dados');
