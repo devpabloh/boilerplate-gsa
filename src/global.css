@@ -13,4 +13,18 @@
   --color-conteudo-sec: var(--color-text-secondary);
   --color-contorno: var(--color-outline-default);
   --color-erro: var(--color-text-danger);
+  --color-marca-forte: var(--color-surface-primary-strong);
+  --color-link: var(--color-text-link);
+  --color-perigo: var(--color-surface-danger-default);
+  --color-perigo-forte: var(--color-surface-danger-strong);
+  --color-foco: var(--foco);
+  --radius-campo: var(--outline-radius-default);
+}
+
+:root {
+  --foco: var(--color-light-blue-default);
+}
+
+.dark {
+  --foco: var(--color-light-blue-softer);
 }
