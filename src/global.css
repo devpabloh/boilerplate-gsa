@@ -19,6 +19,13 @@
   --color-perigo-forte: var(--color-surface-danger-strong);
   --color-foco: var(--foco);
   --color-contorno-suave: var(--color-outline-softest);
+  --color-superficie-alt: var(--color-background-darker);
+
+  /* Fundos de situação. Sobre eles, o texto é sempre text-conteudo */
+  --color-sucesso-fundo: var(--color-background-feedback-success);
+  --color-info-fundo: var(--color-background-feedback-info);
+  --color-alerta-fundo: var(--color-background-feedback-warning);
+  --color-erro-fundo: var(--color-background-feedback-danger);
 
   /* Raios: 8px em campos e botões, 16px em cards */
   --radius-campo: var(--outline-radius-default);
@@ -51,6 +58,10 @@
 
 .dark {
   --foco: var(--color-light-blue-softer);
+
+  /* Correção de contraste: texto claro sobre o amarelo oficial (#927a10) dá 4,00:1,
+     abaixo do mínimo de 4,5:1. Com o tom mais escuro da mesma escala, 8,49:1. */
+  --color-background-feedback-warning: var(--color-dark-yellow-strong);
 }
 
 /* Fundo e texto da página inteira: a SETD não define e o tema escuro ficaria com fundo branco */

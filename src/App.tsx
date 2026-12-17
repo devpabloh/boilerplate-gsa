@@ -1,3 +1,4 @@
+import { Badge } from '@/components/Badge';
 import { Button } from '@/components/Button';
 import {
   Card,
@@ -85,6 +86,22 @@ export function App() {
               <Text>Para destacar um card sobre os outros.</Text>
             </CardContent>
           </Card>
+        </div>
+      </section>
+
+      <section className="space-y-4">
+        <Text variant="secao">Badges</Text>
+        <div className="flex flex-wrap gap-3">
+          <Badge>Em análise</Badge>
+          <Badge variant="success">Aprovado</Badge>
+          <Badge variant="warning">Pendente</Badge>
+          <Badge variant="danger">Recusado</Badge>
+          <Badge variant="neutral">Arquivado</Badge>
+        </div>
+        <div className="flex flex-wrap gap-3">
+          <Badge size="lg" variant="success">
+            Tamanho grande
+          </Badge>
         </div>
       </section>
     </Container>
