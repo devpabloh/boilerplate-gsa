@@ -13,6 +13,7 @@ import {
   CardTitle
 } from '@/components/Card';
 import { Container } from '@/components/Container';
+import { DataTable, type Column } from '@/components/DataTable';
 import { Icon } from '@/components/Icons';
 import { InputText } from '@/components/InputText';
 import { Loading } from '@/components/Loading';
@@ -183,7 +184,131 @@ export function App() {
           <Skeleton className="h-4 w-3/4" />
         </div>
       </section>
+
+      <section className="space-y-4">
+        <Text variant="secao">Tabela</Text>
+        <TabelaExemplo />
+      </section>
     </Container>
+  );
+}
+
+type Projeto = {
+  id: number;
+  nome: string;
+  unidade: string;
+  situacao: 'aprovado' | 'pendente' | 'recusado';
+  recursos: number;
+  atualizadoEm: Date | null;
+};
+
+const projetos: Projeto[] = [
+  {
+    id: 1,
+    nome: 'Portal do Servidor',
+    unidade: 'GSA',
+    situacao: 'aprovado',
+    recursos: 12,
+    atualizadoEm: new Date(2026, 11, 10)
+  },
+  {
+    id: 2,
+    nome: 'Atlas',
+    unidade: 'GSA',
+    situacao: 'pendente',
+    recursos: 1280,
+    atualizadoEm: new Date(2026, 11, 16)
+  },
+  {
+    id: 3,
+    nome: 'Emissão de certidões',
+    unidade: 'SAD',
+    situacao: 'recusado',
+    recursos: 3,
+    atualizadoEm: null
+  },
+  {
+    id: 4,
+    nome: 'Agenda de vacinação',
+    unidade: 'SES',
+    situacao: 'aprovado',
+    recursos: 45,
+    atualizadoEm: new Date(2026, 10, 2)
+  }
+];
+
+const situacoes = {
+  aprovado: { texto: 'Aprovado', variant: 'success' },
+  pendente: { texto: 'Pendente', variant: 'warning' },
+  recusado: { texto: 'Recusado', variant: 'danger' }
+} as const;
+
+const colunas: Column<Projeto>[] = [
+  { id: 'nome', header: 'Projeto', accessor: (p) => p.nome, sortable: true },
+  { id: 'unidade', header: 'Unidade', accessor: (p) => p.unidade, sortable: true },
+  {
+    id: 'situacao',
+    header: 'Situação',
+    accessor: (p) => situacoes[p.situacao].texto,
+    cell: (p) => (
+      <Badge variant={situacoes[p.situacao].variant}>{situacoes[p.situacao].texto}</Badge>
+    ),
+    sortable: true
+  },
+  {
+    id: 'recursos',
+    header: 'Recursos',
+    accessor: (p) => p.recursos,
+    align: 'right',
+    sortable: true
+  },
+  { id: 'atualizado', header: 'Atualizado em', accessor: (p) => p.atualizadoEm, sortable: true },
+  {
+    id: 'acoes',
+    header: 'Ações',
+    align: 'right',
+    cell: (p) => (
+      <div className="flex justify-end gap-1">
+        <ButtonIcon icon={Pencil} size="sm" aria-label={`Editar ${p.nome}`} />
+        <ButtonIcon icon={Trash2} size="sm" aria-label={`Excluir ${p.nome}`} />
+      </div>
+    )
+  }
+];
+
+function TabelaExemplo() {
+  const [estado, setEstado] = useState<'dados' | 'carregando' | 'vazio'>('dados');
+
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-wrap gap-2">
+        <Button size="sm" variant="outline" onClick={() => setEstado('dados')}>
+          Com dados
+        </Button>
+        <Button size="sm" variant="outline" onClick={() => setEstado('carregando')}>
+          Carregando
+        </Button>
+        <Button size="sm" variant="outline" onClick={() => setEstado('vazio')}>
+          Vazia
+        </Button>
+      </div>
+
+      <DataTable
+        caption="Projetos cadastrados"
+        columns={colunas}
+        data={estado === 'vazio' ? [] : projetos}
+        getRowKey={(p) => p.id}
+        loading={estado === 'carregando'}
+        initialSort={{ columnId: 'nome', direction: 'asc' }}
+        striped
+        emptyState={
+          <div className="flex flex-col items-center gap-3">
+            <Text>Nenhum projeto cadastrado ainda.</Text>
+            <Button size="sm">Cadastrar projeto</Button>
+          </div>
+        }
+      />
+    </div>
   );
 }
 
