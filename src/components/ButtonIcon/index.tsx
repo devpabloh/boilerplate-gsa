@@ -1,6 +1,7 @@
 import type { LucideIcon } from 'lucide-react';
 import { Button } from '@/components/Button';
 import { Icon } from '@/components/Icons';
+import { Tooltip } from '@/components/Tooltip';
 import { cn } from '@/utils/cn';
 
 // Quadrado com o mesmo lado da altura do Button: 32, 40 e 48px.
@@ -25,14 +26,11 @@ export function ButtonIcon({
   ...props
 }: ButtonIconProps) {
   return (
-    <Button
-      size={size}
-      variant={variant}
-      className={cn(quadrados[size], className)}
-      title={props['aria-label']}
-      {...props}
-    >
-      {!props.loading && <Icon icon={icon} size={size} />}
-    </Button>
+    // O texto do tooltip já é o nome do botão (aria-label): describe={false} evita a leitura dupla
+    <Tooltip content={props['aria-label']} describe={false}>
+      <Button size={size} variant={variant} className={cn(quadrados[size], className)} {...props}>
+        {!props.loading && <Icon icon={icon} size={size} />}
+      </Button>
+    </Tooltip>
   );
 }

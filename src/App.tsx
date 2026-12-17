@@ -19,6 +19,7 @@ import { InputText } from '@/components/InputText';
 import { Loading } from '@/components/Loading';
 import { Skeleton } from '@/components/Skeleton';
 import { Text } from '@/components/Text';
+import { Tooltip } from '@/components/Tooltip';
 
 export function App() {
   return (
@@ -124,6 +125,30 @@ export function App() {
           <ButtonIcon icon={X} size="sm" aria-label="Fechar" />
           <Button variant="ghost">Botão ghost</Button>
           <Button loading>Salvando</Button>
+        </div>
+      </section>
+
+      <section className="space-y-4">
+        <Text variant="secao">Tooltip</Text>
+        <Text variant="apoio">
+          Passe o mouse ou use Tab. Esc fecha. Os botões de ícone acima já usam o tooltip.
+        </Text>
+        <div className="flex flex-wrap gap-3">
+          <Tooltip content="Acima, o padrão">
+            <Button variant="outline">Em cima</Button>
+          </Tooltip>
+          <Tooltip content="Abaixo do botão" side="bottom">
+            <Button variant="outline">Embaixo</Button>
+          </Tooltip>
+          <Tooltip content="À esquerda" side="left">
+            <Button variant="outline">Esquerda</Button>
+          </Tooltip>
+          <Tooltip content="À direita" side="right">
+            <Button variant="outline">Direita</Button>
+          </Tooltip>
+          <Tooltip content="Os dados serão enviados para análise da unidade responsável.">
+            <Button>Enviar para análise</Button>
+          </Tooltip>
         </div>
       </section>
 

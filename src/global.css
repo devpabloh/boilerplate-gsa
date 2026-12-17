@@ -23,6 +23,7 @@
   --color-marca-suave: var(--color-surface-primary-softest);
   --color-borda-campo: var(--borda-campo);
   --color-placeholder: var(--color-text-placeholder);
+  --color-tooltip: var(--color-surface-secondary-strong);
 
   /* Fundos de situação. Sobre eles, o texto é sempre text-conteudo */
   --color-sucesso-fundo: var(--color-background-feedback-success);
