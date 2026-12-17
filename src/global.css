@@ -30,6 +30,10 @@
   --color-alerta-fundo: var(--color-background-feedback-warning);
   --color-erro-fundo: var(--color-background-feedback-danger);
 
+  /* Cores de situação para texto e ícone sobre o fundo da página ou o fundo de situação */
+  --color-sucesso: var(--color-text-success);
+  --color-alerta: var(--texto-alerta);
+
   /* Raios: 8px em campos e botões, 16px em cards */
   --radius-campo: var(--outline-radius-default);
   --radius-cartao: var(--outline-radius-large);
@@ -61,10 +65,14 @@
   /* Borda de campo: a oficial (--color-outline-default) dá 1,45:1 no fundo claro e o campo
      quase some. O mínimo para borda de componente é 3:1. Este cinza dá 3,27:1 e 4,33:1 no escuro. */
   --borda-campo: #868b95;
+
+  /* Texto de alerta: o oficial (#b77706) dá 3,54:1 no fundo claro. Este dá 5,66:1. */
+  --texto-alerta: #8a5a04;
 }
 
 .dark {
   --foco: var(--color-light-blue-softer);
+  --texto-alerta: var(--color-light-yellow-soft);
 
   /* Correção de contraste: o link oficial (#337fff) dá 3,96:1 no fundo escuro.
      O tom mais claro da mesma escala dá 8,38:1. */

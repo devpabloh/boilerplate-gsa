@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { CircleAlert, Pencil, Search, Trash2, X } from 'lucide-react';
+import { Alert, AlertAction, AlertDescription, AlertTitle } from '@/components/Alert';
 import { Badge } from '@/components/Badge';
 import { Button } from '@/components/Button';
 import { ButtonIcon } from '@/components/ButtonIcon';
@@ -128,6 +129,47 @@ export function App() {
       <section className="space-y-4">
         <Text variant="secao">Campo de texto</Text>
         <FormularioExemplo />
+      </section>
+
+      <section className="max-w-2xl space-y-4">
+        <Text variant="secao">Alertas</Text>
+        <Alert>
+          <AlertTitle>Manutenção programada</AlertTitle>
+          <AlertDescription>O sistema ficará fora do ar no sábado, das 8h às 12h.</AlertDescription>
+        </Alert>
+        <Alert variant="success">
+          <AlertTitle>Projeto aprovado</AlertTitle>
+          <AlertDescription>A equipe já pode cadastrar os recursos.</AlertDescription>
+          <AlertAction>
+            <Button size="sm" variant="outline">
+              Ver projeto
+            </Button>
+          </AlertAction>
+        </Alert>
+        <Alert variant="warning">
+          <AlertTitle>Sua sessão expira em 5 minutos</AlertTitle>
+          <AlertDescription>
+            Salve o que estiver fazendo para não perder as alterações.
+          </AlertDescription>
+          <AlertAction>
+            <Button size="sm">Continuar conectado</Button>
+            <Button size="sm" variant="ghost">
+              Sair agora
+            </Button>
+          </AlertAction>
+        </Alert>
+        <Alert variant="danger">
+          <AlertTitle>Não foi possível carregar os projetos</AlertTitle>
+          <AlertDescription>Verifique sua conexão e tente de novo.</AlertDescription>
+          <AlertAction>
+            <Button size="sm" variant="danger">
+              Tentar de novo
+            </Button>
+          </AlertAction>
+        </Alert>
+        <Alert variant="info" icon={null}>
+          <AlertDescription>Alerta sem ícone e só com descrição.</AlertDescription>
+        </Alert>
       </section>
 
       <section className="space-y-4">
