@@ -18,7 +18,16 @@
   --color-perigo: var(--color-surface-danger-default);
   --color-perigo-forte: var(--color-surface-danger-strong);
   --color-foco: var(--foco);
+  --color-contorno-suave: var(--color-outline-softest);
+
+  /* Raios: 8px em campos e botões, 16px em cards */
   --radius-campo: var(--outline-radius-default);
+  --radius-cartao: var(--outline-radius-large);
+
+  /* Elevação: as mesmas sombras das classes .elevation-* da SETD */
+  --shadow-baixa: 0 0 20px 0 var(--elevation-low);
+  --shadow-media: 0 0 15px 0 var(--elevation-medium);
+  --shadow-alta: 0 0 10px 0 var(--elevation-high);
 
   /* Tipografia: tamanho e altura de linha de cada função de texto */
   --text-titulo: var(--text-size-xl); /* 32px */
