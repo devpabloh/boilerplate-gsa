@@ -164,4 +164,28 @@
   .slider:enabled:hover::-moz-range-thumb {
     transform: scale(1.15);
   }
+
+  /*
+   * ScrollArea: barra fina com as medidas da rolagem do menu lateral da SETD (8px, cantos de 4px).
+   * A cor é a da borda de campo, com 3:1 ou mais nos dois temas.
+   */
+  .scroll-area {
+    scrollbar-width: thin; /* Chrome, Edge e Firefox */
+    scrollbar-color: var(--borda-campo) transparent;
+    overscroll-behavior: contain; /* ao chegar no fim, não sai rolando a página */
+  }
+  /* Safari ainda usa os pseudo-elementos -webkit-; os outros ignoram quando há scrollbar-color */
+  .scroll-area::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scroll-area::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scroll-area::-webkit-scrollbar-thumb {
+    border: 2px solid transparent; /* folga entre a barra e a borda */
+    border-radius: 4px;
+    background-color: var(--borda-campo);
+    background-clip: content-box;
+  }
 }

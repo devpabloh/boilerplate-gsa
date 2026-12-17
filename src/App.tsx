@@ -19,6 +19,7 @@ import { InputText } from '@/components/InputText';
 import { Loading } from '@/components/Loading';
 import { Skeleton } from '@/components/Skeleton';
 import { Text } from '@/components/Text';
+import { ScrollArea } from '@/components/ScrollArea';
 import { Slider } from '@/components/Slider';
 import {
   Table,
@@ -260,6 +261,67 @@ export function App() {
           </TableFooter>
         </Table>
       </section>
+
+      <section className="space-y-4">
+        <Text variant="secao">Área de rolagem</Text>
+        <div className="grid gap-6 md:grid-cols-2">
+          <div className="space-y-2">
+            <Text variant="subtitulo" as="h3">
+              Vertical
+            </Text>
+            <ScrollArea
+              label="Histórico de alterações"
+              className="h-64 rounded-campo border border-contorno-suave"
+            >
+              <ol className="divide-y divide-contorno">
+                {historico.map((item) => (
+                  <li key={item.id} className="px-4 py-3">
+                    <Text>{item.acao}</Text>
+                    <Text variant="legenda">{item.quando}</Text>
+                  </li>
+                ))}
+              </ol>
+            </ScrollArea>
+          </div>
+
+          <div className="space-y-2">
+            <Text variant="subtitulo" as="h3">
+              Sem rolagem
+            </Text>
+            <ScrollArea
+              label="Avisos"
+              className="h-64 rounded-campo border border-contorno-suave p-4"
+            >
+              <Text variant="apoio">
+                Pouco conteúdo: a área não rola e não recebe foco pelo Tab.
+              </Text>
+            </ScrollArea>
+          </div>
+        </div>
+
+        <Text variant="subtitulo" as="h3">
+          Horizontal
+        </Text>
+        <ScrollArea label="Ambientes do projeto" orientation="horizontal" className="pb-2">
+          <ul className="flex gap-4">
+            {[
+              'Produção',
+              'Homologação',
+              'Desenvolvimento',
+              'Testes',
+              'Treinamento',
+              'Contingência'
+            ].map((ambiente) => (
+              <li key={ambiente}>
+                <Card className="w-56 p-6">
+                  <CardTitle as="h4">{ambiente}</CardTitle>
+                  <CardDescription>3 máquinas</CardDescription>
+                </Card>
+              </li>
+            ))}
+          </ul>
+        </ScrollArea>
+      </section>
     </Container>
   );
 }
@@ -380,6 +442,14 @@ function SliderExemplo() {
     </div>
   );
 }
+
+const historico = Array.from({ length: 15 }, (_, i) => ({
+  id: i + 1,
+  acao: ['Máquina criada', 'Memória alterada para 16 GB', 'Projeto transferido', 'Acesso aprovado'][
+    i % 4
+  ],
+  quando: `${17 - Math.floor(i / 3)}/12/2026, ${String(18 - (i % 9)).padStart(2, '0')}:00`
+}));
 
 const reais = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2 });
 
