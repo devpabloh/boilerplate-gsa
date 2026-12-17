@@ -5,6 +5,7 @@ import { AvatarDemo } from './AvatarDemo';
 import { SwitchDemo } from './SwitchDemo';
 import { ToggleGroupDemo } from './ToggleGroupDemo';
 import { AspectRatioDemo } from './AspectRatioDemo';
+import { BreadcrumbDemo } from './BreadcrumbDemo';
 
 // Um exemplo por componente. Para incluir um novo, crie o arquivo em src/demos/ e acrescente aqui.
 const demos: { titulo: string; Exemplo: () => React.ReactNode }[] = [
@@ -13,7 +14,8 @@ const demos: { titulo: string; Exemplo: () => React.ReactNode }[] = [
   { titulo: 'Avatar', Exemplo: AvatarDemo },
   { titulo: 'Switch', Exemplo: SwitchDemo },
   { titulo: 'Toggle Group', Exemplo: ToggleGroupDemo },
-  { titulo: 'Aspect Ratio', Exemplo: AspectRatioDemo }
+  { titulo: 'Aspect Ratio', Exemplo: AspectRatioDemo },
+  { titulo: 'Breadcrumb', Exemplo: BreadcrumbDemo }
 ];
 
 export function Demos() {
