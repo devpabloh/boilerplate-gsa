@@ -1,9 +1,10 @@
 import { Button } from '@/components/Button';
+import { Container } from '@/components/Container';
 import { Text } from '@/components/Text';
 
 export function App() {
   return (
-    <main className="min-h-screen space-y-8 bg-superficie p-8">
+    <Container as="main" className="space-y-8 py-8">
       <Text variant="titulo">Boilerplate GSA</Text>
 
       <section className="space-y-2">
@@ -31,6 +32,13 @@ export function App() {
           <Button disabled>Desabilitado</Button>
         </div>
       </section>
-    </main>
+
+      <section className="space-y-2">
+        <Text variant="secao">Container</Text>
+        <Container size="sm" className="border border-dashed border-contorno py-4">
+          <Text variant="apoio">size=&quot;sm&quot;: até 768px, para formulários.</Text>
+        </Container>
+      </section>
+    </Container>
   );
 }

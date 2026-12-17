@@ -43,3 +43,12 @@
 .dark {
   --foco: var(--color-light-blue-softer);
 }
+
+/* Fundo e texto da página inteira: a SETD não define e o tema escuro ficaria com fundo branco */
+@layer base {
+  body {
+    min-height: 100vh;
+    background: var(--color-background-default);
+    color: var(--color-text-default);
+  }
+}
