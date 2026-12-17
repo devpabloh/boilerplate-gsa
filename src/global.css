@@ -19,10 +19,25 @@
   --color-perigo-forte: var(--color-surface-danger-strong);
   --color-foco: var(--foco);
   --radius-campo: var(--outline-radius-default);
+
+  /* Tipografia: tamanho e altura de linha de cada função de texto */
+  --text-titulo: var(--text-size-xl); /* 32px */
+  --text-titulo--line-height: var(--line-height-120);
+  --text-secao: var(--text-size-lg); /* 24px */
+  --text-secao--line-height: var(--line-height-120);
+  --text-subtitulo: var(--text-size-md); /* 20px */
+  --text-subtitulo--line-height: var(--line-height-140);
+  --text-corpo: var(--text-size-default); /* 16px */
+  --text-corpo--line-height: var(--line-height-150);
+  --text-apoio: var(--text-size-small); /* 14px */
+  --text-apoio--line-height: var(--line-height-150);
+  --text-legenda: var(--text-size-ultrasmall); /* 12px, o mínimo */
+  --text-legenda--line-height: var(--line-height-150);
 }
 
 :root {
   --foco: var(--color-light-blue-default);
+  --root-font-size: 100%;
 }
 
 .dark {

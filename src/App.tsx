@@ -1,18 +1,36 @@
-import { Button } from './components/Button';
+import { Button } from '@/components/Button';
+import { Text } from '@/components/Text';
 
 export function App() {
   return (
-    <main className="min-h-screen space-y-4 bg-superficie p-8 text-conteudo">
-      <h1 className="text-2xl font-bold">Boilerplate GSA</h1>
-      <p className="bg-marca p-4 text-sobre-marca">Semântico</p>
-      <p className="bg-[var(--color-light-blue-default)] p-4 text-sobre-marca">Primitivo</p>
-      <p className="text-conteudo-sec">conteudo-sec</p>
-      <p className="text-erro">texto de erro</p>
-      <div className="h-4 w-10 border-2 border-contorno"></div>
-      <Button> Está funcionando</Button>
-      <Button variant="outline">Outline</Button>
-      <Button variant="danger">Perígo</Button>
-      <Button disabled>Disabled</Button>
+    <main className="min-h-screen space-y-8 bg-superficie p-8">
+      <Text variant="titulo">Boilerplate GSA</Text>
+
+      <section className="space-y-2">
+        <Text variant="secao">Tipografia</Text>
+        <Text variant="subtitulo">Subtítulo</Text>
+        <Text>Corpo: o texto padrão, sem passar variante.</Text>
+        <Text variant="apoio">Apoio: informação secundária.</Text>
+        <Text variant="legenda">Legenda: o menor tamanho permitido.</Text>
+      </section>
+
+      <section className="space-y-2">
+        <Text variant="secao">Casos especiais</Text>
+        <Text variant="secao" as="h3">
+          Parece seção, mas é h3
+        </Text>
+        <Text className="text-erro">Corpo em vermelho, sem perder o tamanho</Text>
+      </section>
+
+      <section className="space-y-2">
+        <Text variant="secao">Botões</Text>
+        <div className="flex flex-wrap gap-4">
+          <Button>Primário</Button>
+          <Button variant="outline">Outline</Button>
+          <Button variant="danger">Perigo</Button>
+          <Button disabled>Desabilitado</Button>
+        </div>
+      </section>
     </main>
   );
 }
