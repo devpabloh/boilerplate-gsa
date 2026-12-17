@@ -14,6 +14,7 @@ import {
 } from '@/components/Card';
 import { Container } from '@/components/Container';
 import { DataTable, type Column } from '@/components/DataTable';
+import { Demos } from '@/demos';
 import { Icon } from '@/components/Icons';
 import { InputText } from '@/components/InputText';
 import { Loading } from '@/components/Loading';
@@ -322,6 +323,8 @@ export function App() {
           </ul>
         </ScrollArea>
       </section>
+
+      <Demos />
     </Container>
   );
 }
