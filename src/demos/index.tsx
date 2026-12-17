@@ -8,6 +8,7 @@ import { AspectRatioDemo } from './AspectRatioDemo';
 import { BreadcrumbDemo } from './BreadcrumbDemo';
 import { CollapsibleDemo } from './CollapsibleDemo';
 import { ItemDemo } from './ItemDemo';
+import { MarkerDemo } from './MarkerDemo';
 
 // Um exemplo por componente. Para incluir um novo, crie o arquivo em src/demos/ e acrescente aqui.
 const demos: { titulo: string; Exemplo: () => React.ReactNode }[] = [
@@ -19,7 +20,8 @@ const demos: { titulo: string; Exemplo: () => React.ReactNode }[] = [
   { titulo: 'Aspect Ratio', Exemplo: AspectRatioDemo },
   { titulo: 'Breadcrumb', Exemplo: BreadcrumbDemo },
   { titulo: 'Collapsible', Exemplo: CollapsibleDemo },
-  { titulo: 'Item', Exemplo: ItemDemo }
+  { titulo: 'Item', Exemplo: ItemDemo },
+  { titulo: 'Marker', Exemplo: MarkerDemo }
 ];
 
 export function Demos() {
