@@ -1,7 +1,8 @@
-import { useId, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react';
 import { Icon } from '@/components/Icons';
 import { Skeleton } from '@/components/Skeleton';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/Table';
 import { cn } from '@/utils/cn';
 
 type Valor = string | number | Date | null | undefined;
@@ -40,12 +41,7 @@ type DataTableProps<T> = {
   className?: string;
 };
 
-const alinhamento = {
-  left: 'text-left',
-  center: 'text-center',
-  right: 'text-right tabular-nums'
-} as const;
-
+// O botão de ordenação ocupa a célula toda; o conteúdo dele segue o alinhamento da coluna
 const justificar = {
   left: 'justify-start',
   center: 'justify-center',
@@ -84,7 +80,6 @@ export function DataTable<T>({
   initialSort,
   className
 }: DataTableProps<T>) {
-  const captionId = useId();
   const [ordem, setOrdem] = useState(initialSort);
 
   const linhas = useMemo(() => {
@@ -113,122 +108,88 @@ export function DataTable<T>({
   }
 
   return (
-    // Com rolagem horizontal, a região precisa receber foco para rolar pelo teclado
-    <div
-      role="region"
-      aria-labelledby={captionId}
-      tabIndex={0}
-      className={cn(
-        'w-full overflow-x-auto rounded-campo border border-contorno-suave',
-        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco',
-        className
-      )}
+    <Table
+      caption={caption}
+      hideCaption={hideCaption}
+      striped={striped && !loading}
+      aria-busy={loading || undefined}
+      wrapperClassName={className}
     >
-      <table aria-busy={loading || undefined} className="w-full border-collapse text-apoio">
-        <caption
-          id={captionId}
-          className={cn(
-            'px-4 pt-4 text-left text-corpo font-bold text-conteudo',
-            hideCaption && 'sr-only'
-          )}
-        >
-          {caption}
-        </caption>
+      <TableHeader>
+        <TableRow>
+          {columns.map((coluna) => {
+            const align = coluna.align ?? 'left';
+            const ativa = ordem?.columnId === coluna.id;
+            const ordenavel = coluna.sortable && coluna.accessor;
+            const iconeOrdem = !ativa
+              ? ArrowUpDown
+              : ordem.direction === 'asc'
+                ? ArrowUp
+                : ArrowDown;
 
-        <thead>
-          <tr className="border-b-2 border-contorno">
-            {columns.map((coluna) => {
-              const align = coluna.align ?? 'left';
-              const ativa = ordem?.columnId === coluna.id;
-              const ordenavel = coluna.sortable && coluna.accessor;
-              const iconeOrdem = !ativa
-                ? ArrowUpDown
-                : ordem.direction === 'asc'
-                  ? ArrowUp
-                  : ArrowDown;
-
-              return (
-                <th
-                  key={coluna.id}
-                  scope="col"
-                  aria-sort={
-                    ativa ? (ordem.direction === 'asc' ? 'ascending' : 'descending') : undefined
-                  }
-                  className={cn(
-                    'p-4 font-semibold whitespace-nowrap text-link',
-                    alinhamento[align],
-                    ativa && 'bg-marca-suave',
-                    ordenavel && 'p-0'
-                  )}
-                >
-                  {ordenavel ? (
-                    <button
-                      type="button"
-                      onClick={() => alternarOrdem(coluna.id)}
-                      className={cn(
-                        'flex w-full cursor-pointer items-center gap-2 p-4 font-semibold',
-                        'enabled:hover:bg-marca-suave',
-                        'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-foco',
-                        justificar[align]
-                      )}
-                    >
-                      {coluna.header}
-                      <Icon icon={iconeOrdem} size="sm" />
-                    </button>
-                  ) : (
-                    coluna.header
-                  )}
-                </th>
-              );
-            })}
-          </tr>
-        </thead>
-
-        <tbody>
-          {loading &&
-            Array.from({ length: loadingRows }, (_, i) => (
-              <tr key={`carregando-${i}`} className="border-b border-contorno">
-                {columns.map((coluna) => (
-                  <td key={coluna.id} className="px-4 py-3.5">
-                    <Skeleton className="h-4 w-full max-w-40" />
-                  </td>
-                ))}
-              </tr>
-            ))}
-
-          {!loading && linhas.length === 0 && (
-            <tr>
-              <td colSpan={columns.length} className="px-4 py-10 text-center text-conteudo-sec">
-                {emptyState}
-              </td>
-            </tr>
-          )}
-
-          {!loading &&
-            linhas.map((row) => (
-              <tr
-                key={getRowKey(row)}
-                className={cn(
-                  'border-b border-contorno last:border-b-0',
-                  striped && 'even:bg-superficie-alt'
-                )}
+            return (
+              <TableHead
+                key={coluna.id}
+                align={align}
+                aria-sort={
+                  ativa ? (ordem.direction === 'asc' ? 'ascending' : 'descending') : undefined
+                }
+                className={cn(ativa && 'bg-marca-suave', ordenavel && 'p-0')}
               >
-                {columns.map((coluna) => (
-                  <td
-                    key={coluna.id}
+                {ordenavel ? (
+                  <button
+                    type="button"
+                    onClick={() => alternarOrdem(coluna.id)}
                     className={cn(
-                      'px-4 py-3.5 text-conteudo',
-                      alinhamento[coluna.align ?? 'left'],
-                      coluna.className
+                      'flex w-full cursor-pointer items-center gap-2 p-4 font-semibold',
+                      'enabled:hover:bg-marca-suave',
+                      'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-foco',
+                      justificar[align]
                     )}
                   >
-                    {coluna.cell ? coluna.cell(row) : formatar(coluna.accessor?.(row))}
-                  </td>
-                ))}
-              </tr>
-            ))}
-        </tbody>
-      </table>
-    </div>
+                    {coluna.header}
+                    <Icon icon={iconeOrdem} size="sm" />
+                  </button>
+                ) : (
+                  coluna.header
+                )}
+              </TableHead>
+            );
+          })}
+        </TableRow>
+      </TableHeader>
+
+      <TableBody>
+        {loading &&
+          Array.from({ length: loadingRows }, (_, i) => (
+            <TableRow key={`carregando-${i}`}>
+              {columns.map((coluna) => (
+                <TableCell key={coluna.id}>
+                  <Skeleton className="h-4 w-full max-w-40" />
+                </TableCell>
+              ))}
+            </TableRow>
+          ))}
+
+        {!loading && linhas.length === 0 && (
+          <TableRow>
+            <TableCell colSpan={columns.length} align="center" className="py-10 text-conteudo-sec">
+              {emptyState}
+            </TableCell>
+          </TableRow>
+        )}
+
+        {!loading &&
+          linhas.map((row) => (
+            <TableRow key={getRowKey(row)}>
+              {columns.map((coluna) => (
+                <TableCell key={coluna.id} align={coluna.align} className={coluna.className}>
+                  {coluna.cell ? coluna.cell(row) : formatar(coluna.accessor?.(row))}
+                </TableCell>
+              ))}
+            </TableRow>
+          ))}
+      </TableBody>
+    </Table>
   );
 }

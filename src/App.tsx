@@ -20,6 +20,15 @@ import { Loading } from '@/components/Loading';
 import { Skeleton } from '@/components/Skeleton';
 import { Text } from '@/components/Text';
 import { Slider } from '@/components/Slider';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableFooter,
+  TableHead,
+  TableHeader,
+  TableRow
+} from '@/components/Table';
 import { Tooltip } from '@/components/Tooltip';
 
 export function App() {
@@ -217,8 +226,39 @@ export function App() {
       </section>
 
       <section className="space-y-4">
-        <Text variant="secao">Tabela</Text>
+        <Text variant="secao">Tabela de dados (DataTable)</Text>
         <TabelaExemplo />
+      </section>
+
+      <section className="max-w-2xl space-y-4">
+        <Text variant="secao">Tabela simples (Table)</Text>
+        <Table caption="Custo mensal por ambiente" striped>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Ambiente</TableHead>
+              <TableHead align="right">Máquinas</TableHead>
+              <TableHead align="right">Custo (R$)</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {custos.map((c) => (
+              <TableRow key={c.ambiente}>
+                <TableHead scope="row">{c.ambiente}</TableHead>
+                <TableCell align="right">{c.maquinas}</TableCell>
+                <TableCell align="right">{reais.format(c.custo)}</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+          <TableFooter>
+            <TableRow>
+              <TableHead scope="row">Total</TableHead>
+              <TableCell align="right">{custos.reduce((s, c) => s + c.maquinas, 0)}</TableCell>
+              <TableCell align="right">
+                {reais.format(custos.reduce((s, c) => s + c.custo, 0))}
+              </TableCell>
+            </TableRow>
+          </TableFooter>
+        </Table>
       </section>
     </Container>
   );
@@ -340,6 +380,14 @@ function SliderExemplo() {
     </div>
   );
 }
+
+const reais = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2 });
+
+const custos = [
+  { ambiente: 'Produção', maquinas: 12, custo: 18450.9 },
+  { ambiente: 'Homologação', maquinas: 6, custo: 4120.5 },
+  { ambiente: 'Desenvolvimento', maquinas: 4, custo: 980 }
+];
 
 function TabelaExemplo() {
   const [estado, setEstado] = useState<'dados' | 'carregando' | 'vazio'>('dados');
