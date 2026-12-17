@@ -1,0 +1,16 @@
+@layer theme, base, govpe, components, utilities;
+
+@import 'tailwindcss';
+@import '@uigovpe/styles' layer(govpe);
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-superficie: var(--color-background-default);
+  --color-conteudo: var(--color-text-default);
+  --color-marca: var(--color-surface-primary-default);
+  --color-sobre-marca: var(--color-text-bright);
+  --color-conteudo-sec: var(--color-text-secondary);
+  --color-contorno: var(--color-outline-default);
+  --color-erro: var(--color-text-danger);
+}
