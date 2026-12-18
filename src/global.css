@@ -24,6 +24,8 @@
   --color-borda-campo: var(--borda-campo);
   --color-placeholder: var(--color-text-placeholder);
   --color-tooltip: var(--color-surface-secondary-strong);
+  /* Barra do governo e rodapé: azul-marinho nos dois temas, com text-sobre-marca por cima */
+  --color-institucional: var(--color-dark-blue-strong);
 
   /* Fundos de situação. Sobre eles, o texto é sempre text-conteudo */
   --color-sucesso-fundo: var(--color-background-feedback-success);

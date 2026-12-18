@@ -1,10 +1,24 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>boilerplate-gsa</title>
+    <meta name="description" content="Base para os sistemas do Governo de Pernambuco." />
+    <title>Boilerplate GSA</title>
+    <script>
+      // Tema e tamanho da fonte salvos, aplicados antes de a tela aparecer (src/hooks/usePreferencias.ts)
+      try {
+        var raiz = document.documentElement;
+        if (localStorage.getItem('theme') === 'dark') raiz.classList.add('dark');
+        var fonte = localStorage.getItem('fontSizeIndex');
+        if (/^[0-4]$/.test(fonte)) {
+          raiz.dataset.fonte = fonte;
+          raiz.style.fontSize =
+            'calc(' + [0.8, 0.9, 1, 1.1, 1.2][fonte] + ' * var(--root-font-size))';
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
