@@ -67,10 +67,7 @@ export function InputOTP({
       inputMode={pattern === REGEXP_ONLY_DIGITS ? 'numeric' : 'text'}
       autoComplete="one-time-code"
       onChange={(v: string) => onChange?.(v)}
-      containerClassName={cn(
-        'group flex items-center gap-2 has-disabled:opacity-50',
-        ligado['aria-invalid'] && 'aria-invalid'
-      )}
+      containerClassName="flex items-center gap-2 has-disabled:opacity-50"
       render={({ slots }) => (
         <>
           {grupos.map(([de, ate], g) => (
