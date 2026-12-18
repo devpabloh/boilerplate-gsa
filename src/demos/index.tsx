@@ -30,6 +30,7 @@ import { LinkPreviewDemo } from './LinkPreviewDemo';
 import { PullToRefreshDemo } from './PullToRefreshDemo';
 import { DeepLinkDemo } from './DeepLinkDemo';
 import { LabelDemo } from './LabelDemo';
+import { FieldDemo } from './FieldDemo';
 
 // Um exemplo por componente. Para incluir um novo, crie o arquivo em src/demos/ e acrescente aqui.
 const demos: { titulo: string; Exemplo: () => React.ReactNode }[] = [
@@ -63,7 +64,8 @@ const demos: { titulo: string; Exemplo: () => React.ReactNode }[] = [
   { titulo: 'Link Preview (Open Graph)', Exemplo: LinkPreviewDemo },
   { titulo: 'Pull to Refresh', Exemplo: PullToRefreshDemo },
   { titulo: 'Deep Link', Exemplo: DeepLinkDemo },
-  { titulo: 'Label', Exemplo: LabelDemo }
+  { titulo: 'Label', Exemplo: LabelDemo },
+  { titulo: 'Field', Exemplo: FieldDemo }
 ];
 
 export function Demos() {
