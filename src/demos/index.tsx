@@ -21,6 +21,7 @@ import { ContextMenuDemo } from './ContextMenuDemo';
 import { MenubarDemo } from './MenubarDemo';
 import { NavigationMenuDemo } from './NavigationMenuDemo';
 import { ResizableDemo } from './ResizableDemo';
+import { ComboboxDemo } from './ComboboxDemo';
 
 // Um exemplo por componente. Para incluir um novo, crie o arquivo em src/demos/ e acrescente aqui.
 const demos: { titulo: string; Exemplo: () => React.ReactNode }[] = [
@@ -45,7 +46,8 @@ const demos: { titulo: string; Exemplo: () => React.ReactNode }[] = [
   { titulo: 'Context Menu', Exemplo: ContextMenuDemo },
   { titulo: 'Menubar', Exemplo: MenubarDemo },
   { titulo: 'Navigation Menu', Exemplo: NavigationMenuDemo },
-  { titulo: 'Resizable', Exemplo: ResizableDemo }
+  { titulo: 'Resizable', Exemplo: ResizableDemo },
+  { titulo: 'Combobox', Exemplo: ComboboxDemo }
 ];
 
 export function Demos() {
