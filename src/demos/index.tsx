@@ -26,6 +26,7 @@ import { DatePickerDemo } from './DatePickerDemo';
 import { AttachmentDemo } from './AttachmentDemo';
 import { QuestionnaireDemo } from './QuestionnaireDemo';
 import { TraceDemo } from './TraceDemo';
+import { LinkPreviewDemo } from './LinkPreviewDemo';
 
 // Um exemplo por componente. Para incluir um novo, crie o arquivo em src/demos/ e acrescente aqui.
 const demos: { titulo: string; Exemplo: () => React.ReactNode }[] = [
@@ -55,7 +56,8 @@ const demos: { titulo: string; Exemplo: () => React.ReactNode }[] = [
   { titulo: 'Date Picker', Exemplo: DatePickerDemo },
   { titulo: 'Attachment', Exemplo: AttachmentDemo },
   { titulo: 'Questionnaire', Exemplo: QuestionnaireDemo },
-  { titulo: 'Trace', Exemplo: TraceDemo }
+  { titulo: 'Trace', Exemplo: TraceDemo },
+  { titulo: 'Link Preview (Open Graph)', Exemplo: LinkPreviewDemo }
 ];
 
 export function Demos() {
