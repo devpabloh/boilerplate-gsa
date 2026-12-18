@@ -48,6 +48,7 @@ import { TabsDemo } from './TabsDemo';
 import { AccordionDemo } from './AccordionDemo';
 import { PopoverDemo } from './PopoverDemo';
 import { HoverCardDemo } from './HoverCardDemo';
+import { AlertDialogDemo } from './AlertDialogDemo';
 
 // Um exemplo por componente. Para incluir um novo, crie o arquivo em src/demos/ e acrescente aqui.
 const demos: { titulo: string; Exemplo: () => React.ReactNode }[] = [
@@ -99,7 +100,8 @@ const demos: { titulo: string; Exemplo: () => React.ReactNode }[] = [
   { titulo: 'Tabs', Exemplo: TabsDemo },
   { titulo: 'Accordion', Exemplo: AccordionDemo },
   { titulo: 'Popover', Exemplo: PopoverDemo },
-  { titulo: 'Hover Card', Exemplo: HoverCardDemo }
+  { titulo: 'Hover Card', Exemplo: HoverCardDemo },
+  { titulo: 'Alert Dialog', Exemplo: AlertDialogDemo }
 ];
 
 export function Demos() {
