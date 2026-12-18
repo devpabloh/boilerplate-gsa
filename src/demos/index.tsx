@@ -16,6 +16,7 @@ import { CodeBlockDemo } from './CodeBlockDemo';
 import { PaginationDemo } from './PaginationDemo';
 import { DialogDemo } from './DialogDemo';
 import { BottomSheetDemo } from './BottomSheetDemo';
+import { DropdownMenuDemo } from './DropdownMenuDemo';
 
 // Um exemplo por componente. Para incluir um novo, crie o arquivo em src/demos/ e acrescente aqui.
 const demos: { titulo: string; Exemplo: () => React.ReactNode }[] = [
@@ -35,7 +36,8 @@ const demos: { titulo: string; Exemplo: () => React.ReactNode }[] = [
   { titulo: 'Code Block', Exemplo: CodeBlockDemo },
   { titulo: 'Pagination', Exemplo: PaginationDemo },
   { titulo: 'Dialog', Exemplo: DialogDemo },
-  { titulo: 'Bottom Sheet', Exemplo: BottomSheetDemo }
+  { titulo: 'Bottom Sheet', Exemplo: BottomSheetDemo },
+  { titulo: 'Dropdown Menu', Exemplo: DropdownMenuDemo }
 ];
 
 export function Demos() {
