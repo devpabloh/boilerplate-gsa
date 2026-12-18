@@ -4,23 +4,26 @@ import { cn } from '@/utils/cn';
 // Linha de lista: mídia (ícone ou avatar), título, descrição e ações à direita.
 // Use dentro de <ItemGroup> (vira uma <ul>), e cada Item vira um <li>.
 
-const itemVariants = cva('flex items-center gap-4 rounded-campo text-conteudo', {
-  variants: {
-    variant: {
-      default: '',
-      outline: 'border border-contorno',
-      muted: 'bg-superficie-alt'
+const itemVariants = cva(
+  'flex flex-wrap items-center gap-x-4 gap-y-2 rounded-campo text-conteudo',
+  {
+    variants: {
+      variant: {
+        default: '',
+        outline: 'border border-contorno',
+        muted: 'bg-superficie-alt'
+      },
+      size: {
+        sm: 'px-3 py-2',
+        md: 'p-4'
+      }
     },
-    size: {
-      sm: 'px-3 py-2',
-      md: 'p-4'
-    }
-  },
-  defaultVariants: { variant: 'default', size: 'md' }
-});
+    defaultVariants: { variant: 'default', size: 'md' }
+  }
+);
 
 export function ItemGroup({ className, ...props }: React.ComponentProps<'ul'>) {
-  return <ul className={cn('flex flex-col gap-2', className)} {...props} />;
+  return <ul className={cn('flex min-w-0 flex-col gap-2', className)} {...props} />;
 }
 
 type ItemProps = React.ComponentProps<'li'> & VariantProps<typeof itemVariants>;
@@ -42,7 +45,10 @@ export function ItemMedia({ className, ...props }: React.ComponentProps<'div'>) 
 }
 
 export function ItemContent({ className, ...props }: React.ComponentProps<'div'>) {
-  return <div className={cn('flex min-w-0 flex-1 flex-col gap-0.5', className)} {...props} />;
+  // Abaixo de 8rem de texto, as ações descem para a linha de baixo em vez de cortar o título
+  return (
+    <div className={cn('flex min-w-0 flex-[1_1_8rem] flex-col gap-0.5', className)} {...props} />
+  );
 }
 
 export function ItemTitle({ className, ...props }: React.ComponentProps<'p'>) {

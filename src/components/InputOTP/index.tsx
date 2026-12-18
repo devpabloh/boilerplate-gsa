@@ -23,7 +23,7 @@ function Caixa({ char, isActive, hasFakeCaret, invalido }: SlotProps & { invalid
   return (
     <div
       className={cn(
-        'relative flex size-12 items-center justify-center border-y border-r border-borda-campo bg-superficie text-subtitulo font-semibold text-conteudo tabular-nums transition-colors',
+        'relative flex h-12 w-10 sm:w-12 items-center justify-center border-y border-r border-borda-campo bg-superficie text-subtitulo font-semibold text-conteudo tabular-nums transition-colors',
         'first:rounded-l-campo first:border-l last:rounded-r-campo',
         // A caixa ativa ganha o anel de foco, já que o campo de verdade é invisível
         isActive && 'z-10 outline-2 outline-offset-2 outline-foco',
