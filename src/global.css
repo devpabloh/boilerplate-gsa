@@ -151,6 +151,17 @@
       stroke-dashoffset: -100;
     }
   }
+
+  /* AuroraBackground: deslocamento lento, vai e volta */
+  --animate-aurora: aurora 20s ease-in-out infinite alternate;
+  @keyframes aurora {
+    from {
+      transform: translate(0, 0) scale(1);
+    }
+    to {
+      transform: translate(25%, 15%) scale(1.2);
+    }
+  }
 }
 
 :root {
