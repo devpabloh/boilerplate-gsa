@@ -59,6 +59,7 @@ import { ChartDemo } from './ChartDemo';
 import { DirectionDemo } from './DirectionDemo';
 import { SidebarDemo } from './SidebarDemo';
 import { TypographyDemo } from './TypographyDemo';
+import { ParticlesBackgroundDemo } from './ParticlesBackgroundDemo';
 import { GridBackgroundDemo } from './GridBackgroundDemo';
 import { AuroraBackgroundDemo } from './AuroraBackgroundDemo';
 import { AnimatedBeamDemo } from './AnimatedBeamDemo';
@@ -133,7 +134,8 @@ const demos: { titulo: string; Exemplo: () => React.ReactNode }[] = [
   { titulo: 'SpotlightCard', Exemplo: SpotlightCardDemo },
   { titulo: 'AnimatedBeam', Exemplo: AnimatedBeamDemo },
   { titulo: 'AuroraBackground', Exemplo: AuroraBackgroundDemo },
-  { titulo: 'GridBackground', Exemplo: GridBackgroundDemo }
+  { titulo: 'GridBackground', Exemplo: GridBackgroundDemo },
+  { titulo: 'ParticlesBackground', Exemplo: ParticlesBackgroundDemo }
 ];
 
 export function Demos() {
