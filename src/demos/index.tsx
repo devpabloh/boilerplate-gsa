@@ -27,6 +27,7 @@ import { AttachmentDemo } from './AttachmentDemo';
 import { QuestionnaireDemo } from './QuestionnaireDemo';
 import { TraceDemo } from './TraceDemo';
 import { LinkPreviewDemo } from './LinkPreviewDemo';
+import { PullToRefreshDemo } from './PullToRefreshDemo';
 
 // Um exemplo por componente. Para incluir um novo, crie o arquivo em src/demos/ e acrescente aqui.
 const demos: { titulo: string; Exemplo: () => React.ReactNode }[] = [
@@ -57,7 +58,8 @@ const demos: { titulo: string; Exemplo: () => React.ReactNode }[] = [
   { titulo: 'Attachment', Exemplo: AttachmentDemo },
   { titulo: 'Questionnaire', Exemplo: QuestionnaireDemo },
   { titulo: 'Trace', Exemplo: TraceDemo },
-  { titulo: 'Link Preview (Open Graph)', Exemplo: LinkPreviewDemo }
+  { titulo: 'Link Preview (Open Graph)', Exemplo: LinkPreviewDemo },
+  { titulo: 'Pull to Refresh', Exemplo: PullToRefreshDemo }
 ];
 
 export function Demos() {
