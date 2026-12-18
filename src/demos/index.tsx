@@ -23,6 +23,7 @@ import { NavigationMenuDemo } from './NavigationMenuDemo';
 import { ResizableDemo } from './ResizableDemo';
 import { ComboboxDemo } from './ComboboxDemo';
 import { DatePickerDemo } from './DatePickerDemo';
+import { AttachmentDemo } from './AttachmentDemo';
 
 // Um exemplo por componente. Para incluir um novo, crie o arquivo em src/demos/ e acrescente aqui.
 const demos: { titulo: string; Exemplo: () => React.ReactNode }[] = [
@@ -49,7 +50,8 @@ const demos: { titulo: string; Exemplo: () => React.ReactNode }[] = [
   { titulo: 'Navigation Menu', Exemplo: NavigationMenuDemo },
   { titulo: 'Resizable', Exemplo: ResizableDemo },
   { titulo: 'Combobox', Exemplo: ComboboxDemo },
-  { titulo: 'Date Picker', Exemplo: DatePickerDemo }
+  { titulo: 'Date Picker', Exemplo: DatePickerDemo },
+  { titulo: 'Attachment', Exemplo: AttachmentDemo }
 ];
 
 export function Demos() {
