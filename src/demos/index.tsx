@@ -33,6 +33,7 @@ import { LabelDemo } from './LabelDemo';
 import { FieldDemo } from './FieldDemo';
 import { InputDemo } from './InputDemo';
 import { TextareaDemo } from './TextareaDemo';
+import { InputGroupDemo } from './InputGroupDemo';
 
 // Um exemplo por componente. Para incluir um novo, crie o arquivo em src/demos/ e acrescente aqui.
 const demos: { titulo: string; Exemplo: () => React.ReactNode }[] = [
@@ -69,7 +70,8 @@ const demos: { titulo: string; Exemplo: () => React.ReactNode }[] = [
   { titulo: 'Label', Exemplo: LabelDemo },
   { titulo: 'Field', Exemplo: FieldDemo },
   { titulo: 'Input', Exemplo: InputDemo },
-  { titulo: 'Textarea', Exemplo: TextareaDemo }
+  { titulo: 'Textarea', Exemplo: TextareaDemo },
+  { titulo: 'Input Group', Exemplo: InputGroupDemo }
 ];
 
 export function Demos() {
