@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { Command as Cmdk } from 'cmdk';
 import { Dialog as DialogRadix } from 'radix-ui';
 import { Search } from 'lucide-react';
@@ -130,6 +130,8 @@ export function CommandDialog({
   shortcut = true,
   children
 }: CommandDialogProps) {
+  const anteriorRef = useRef<HTMLElement>(null);
+
   useEffect(() => {
     if (!shortcut) return;
     const tecla = (e: KeyboardEvent) => {
@@ -148,6 +150,14 @@ export function CommandDialog({
         <DialogRadix.Overlay className="fixed inset-0 z-50 bg-black/60 data-[state=open]:animate-esmaecer motion-reduce:animate-none" />
         <DialogRadix.Content
           aria-describedby={undefined}
+          // Sem um DialogTrigger, o Radix não sabe para onde devolver o foco ao fechar
+          onOpenAutoFocus={() => {
+            anteriorRef.current = document.activeElement as HTMLElement | null;
+          }}
+          onCloseAutoFocus={(e) => {
+            e.preventDefault();
+            anteriorRef.current?.focus();
+          }}
           className="fixed top-[15dvh] left-1/2 z-50 w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 overflow-hidden rounded-cartao bg-superficie shadow-alta data-[state=open]:animate-surgir motion-reduce:animate-none dark:border dark:border-contorno"
         >
           <DialogRadix.Title className="sr-only">{title}</DialogRadix.Title>
