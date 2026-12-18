@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowDown } from 'lucide-react';
 import { Icon } from '@/components/Icons';
+import { Spinner } from '@/components/Spinner';
 import { cn } from '@/utils/cn';
 
 /** Quanto puxar (px, já com a resistência) para soltar e atualizar. */
@@ -115,7 +116,7 @@ export function PullToRefresh({ onRefresh, children, label, className }: PullToR
         style={{ height: puxado, opacity: Math.min(1, puxado / LIMITE) }}
       >
         {fase === 'atualizando' ? (
-          <span className="size-5 animate-spin rounded-full border-2 border-link border-t-transparent motion-reduce:animate-none motion-reduce:border-t-link" />
+          <Spinner className="text-link" />
         ) : (
           <Icon
             icon={ArrowDown}

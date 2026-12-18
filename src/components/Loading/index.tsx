@@ -1,5 +1,4 @@
-import { LoaderCircle } from 'lucide-react';
-import { Icon } from '@/components/Icons';
+import { Spinner } from '@/components/Spinner';
 import { cn } from '@/utils/cn';
 
 type LoadingProps = {
@@ -10,7 +9,7 @@ type LoadingProps = {
   className?: string;
 };
 
-// Para ações pontuais. Para conteúdo com layout conhecido, prefira o Skeleton.
+// Spinner com anúncio. Para ações pontuais; para conteúdo com layout conhecido, prefira o Skeleton.
 export function Loading({
   label = 'Carregando...',
   showLabel = false,
@@ -22,12 +21,7 @@ export function Loading({
       role="status"
       className={cn('inline-flex items-center gap-2 text-apoio text-conteudo-sec', className)}
     >
-      <Icon
-        icon={LoaderCircle}
-        size={size}
-        // Com movimento reduzido, gira devagar em vez de parar: parado, parece travado
-        className="animate-spin text-link motion-reduce:[animation-duration:2s]"
-      />
+      <Spinner size={size} className="text-link" />
       <span className={cn(!showLabel && 'sr-only')}>{label}</span>
     </div>
   );

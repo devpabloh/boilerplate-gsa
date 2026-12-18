@@ -1,6 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { LoaderCircle } from 'lucide-react';
-import { Icon } from '@/components/Icons';
+import { Spinner } from '@/components/Spinner';
 import { cn } from '@/utils/cn';
 
 const buttonVariants = cva(
@@ -54,9 +53,7 @@ export function Button({
       className={cn(buttonVariants({ variant, size }), className)}
       {...props}
     >
-      {loading && (
-        <Icon icon={LoaderCircle} size="sm" className="animate-spin motion-reduce:animate-none" />
-      )}
+      {loading && <Spinner size="sm" />}
       {children}
     </button>
   );

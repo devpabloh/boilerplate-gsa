@@ -3,6 +3,7 @@ import type { LucideIcon } from 'lucide-react';
 import { CircleAlert } from 'lucide-react';
 import { ButtonIcon } from '@/components/ButtonIcon';
 import { Icon } from '@/components/Icons';
+import { Spinner } from '@/components/Spinner';
 import { cn } from '@/utils/cn';
 
 // Arquivo anexado (num formulário, numa mensagem). Composição:
@@ -113,7 +114,7 @@ export function AttachmentMedia({
           aria-hidden="true"
           className="absolute inset-0 flex items-center justify-center bg-superficie/70"
         >
-          <span className="size-5 animate-spin rounded-full border-2 border-link border-t-transparent motion-reduce:animate-none motion-reduce:border-t-link" />
+          <Spinner className="text-link" />
         </div>
       )}
     </div>
