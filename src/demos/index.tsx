@@ -40,6 +40,7 @@ import { NativeSelectDemo } from './NativeSelectDemo';
 import { SelectDemo } from './SelectDemo';
 import { InputOTPDemo } from './InputOTPDemo';
 import { SeparatorDemo } from './SeparatorDemo';
+import { KbdDemo } from './KbdDemo';
 
 // Um exemplo por componente. Para incluir um novo, crie o arquivo em src/demos/ e acrescente aqui.
 const demos: { titulo: string; Exemplo: () => React.ReactNode }[] = [
@@ -83,7 +84,8 @@ const demos: { titulo: string; Exemplo: () => React.ReactNode }[] = [
   { titulo: 'Native Select', Exemplo: NativeSelectDemo },
   { titulo: 'Select', Exemplo: SelectDemo },
   { titulo: 'Input OTP', Exemplo: InputOTPDemo },
-  { titulo: 'Separator', Exemplo: SeparatorDemo }
+  { titulo: 'Separator', Exemplo: SeparatorDemo },
+  { titulo: 'Kbd', Exemplo: KbdDemo }
 ];
 
 export function Demos() {
