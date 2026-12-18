@@ -46,14 +46,12 @@ export function Questionnaire({
   const [erro, setErro] = useState('');
   const [enviando, setEnviando] = useState(false);
   const titulo = useRef<HTMLHeadingElement>(null);
-  const primeiraVez = useRef(true);
+  const passoAnterior = useRef(passo);
 
   // A cada passo, o foco vai para o título novo (menos ao montar, para não pular a página)
   useEffect(() => {
-    if (primeiraVez.current) {
-      primeiraVez.current = false;
-      return;
-    }
+    if (passoAnterior.current === passo) return;
+    passoAnterior.current = passo;
     titulo.current?.focus();
   }, [passo]);
 
