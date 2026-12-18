@@ -32,6 +32,7 @@ import { DeepLinkDemo } from './DeepLinkDemo';
 import { LabelDemo } from './LabelDemo';
 import { FieldDemo } from './FieldDemo';
 import { InputDemo } from './InputDemo';
+import { TextareaDemo } from './TextareaDemo';
 
 // Um exemplo por componente. Para incluir um novo, crie o arquivo em src/demos/ e acrescente aqui.
 const demos: { titulo: string; Exemplo: () => React.ReactNode }[] = [
@@ -67,7 +68,8 @@ const demos: { titulo: string; Exemplo: () => React.ReactNode }[] = [
   { titulo: 'Deep Link', Exemplo: DeepLinkDemo },
   { titulo: 'Label', Exemplo: LabelDemo },
   { titulo: 'Field', Exemplo: FieldDemo },
-  { titulo: 'Input', Exemplo: InputDemo }
+  { titulo: 'Input', Exemplo: InputDemo },
+  { titulo: 'Textarea', Exemplo: TextareaDemo }
 ];
 
 export function Demos() {
