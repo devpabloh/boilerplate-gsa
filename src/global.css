@@ -97,6 +97,8 @@
 }
 
 .dark {
+  /* Controles nativos (lista do select, calendário do input date, barras de rolagem) no escuro */
+  color-scheme: dark;
   --foco: var(--color-light-blue-softer);
   --texto-alerta: var(--color-light-yellow-soft);
 

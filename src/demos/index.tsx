@@ -36,6 +36,7 @@ import { TextareaDemo } from './TextareaDemo';
 import { InputGroupDemo } from './InputGroupDemo';
 import { CheckboxDemo } from './CheckboxDemo';
 import { RadioGroupDemo } from './RadioGroupDemo';
+import { NativeSelectDemo } from './NativeSelectDemo';
 
 // Um exemplo por componente. Para incluir um novo, crie o arquivo em src/demos/ e acrescente aqui.
 const demos: { titulo: string; Exemplo: () => React.ReactNode }[] = [
@@ -75,7 +76,8 @@ const demos: { titulo: string; Exemplo: () => React.ReactNode }[] = [
   { titulo: 'Textarea', Exemplo: TextareaDemo },
   { titulo: 'Input Group', Exemplo: InputGroupDemo },
   { titulo: 'Checkbox', Exemplo: CheckboxDemo },
-  { titulo: 'Radio Group', Exemplo: RadioGroupDemo }
+  { titulo: 'Radio Group', Exemplo: RadioGroupDemo },
+  { titulo: 'Native Select', Exemplo: NativeSelectDemo }
 ];
 
 export function Demos() {
