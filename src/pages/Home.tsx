@@ -8,6 +8,7 @@ import { Container } from '@/components/Container';
 import { Icon } from '@/components/Icons';
 import { Text } from '@/components/Text';
 import { Trace, TraceItem } from '@/components/Trace';
+import { site } from '@/config/site';
 import { useTitulo } from '@/hooks/useTitulo';
 
 const recursos = [
@@ -37,9 +38,9 @@ const recursos = [
 const passos = [
   {
     titulo: 'Instale e rode',
-    texto: 'Com o repositório clonado, abra o terminal na pasta do projeto.',
+    texto: 'Baixe o projeto do GitHub e abra no navegador o endereço que aparecer.',
     arquivo: 'bash',
-    codigo: 'npm install\nnpm run dev'
+    codigo: `git clone ${site.repositorio}\ncd boilerplate-gsa\nnpm install\nnpm run dev`
   },
   {
     titulo: 'Dê nome ao sistema',
@@ -144,6 +145,26 @@ export function Home() {
               </li>
             ))}
           </ol>
+        </Container>
+      </section>
+
+      <section aria-labelledby="ja-tem" className="bg-superficie-alt">
+        <Container className="flex flex-col gap-6 py-12 lg:flex-row lg:items-center lg:justify-between">
+          <div className="max-w-prose space-y-2">
+            <Text variant="secao" id="ja-tem">
+              Já tem uma aplicação pronta?
+            </Text>
+            <Text>
+              Dá para trazê-la para este padrão aos poucos, tela por tela, com a ajuda das skills do
+              Claude.
+            </Text>
+          </div>
+          <div className="flex flex-wrap gap-4">
+            <ButtonLink to="/migracao">Migrar aplicação</ButtonLink>
+            <ButtonLink to="/skills" variant="outline">
+              Conhecer as skills
+            </ButtonLink>
+          </div>
         </Container>
       </section>
     </>
