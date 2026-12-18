@@ -2,10 +2,13 @@
 export const site = {
   nome: 'Boilerplate GSA',
   descricao: 'Base para os sistemas do Governo de Pernambuco.',
+  repositorio: 'https://github.com/devpabloh/boilerplate-gsa',
   /** Menu do Header e do Footer. Filtre por permissão aqui, se o sistema tiver. */
   navegacao: [
     { rotulo: 'Início', to: '/' },
-    { rotulo: 'Componentes', to: '/componentes' }
+    { rotulo: 'Componentes', to: '/componentes' },
+    { rotulo: 'Skills', to: '/skills' },
+    { rotulo: 'Migração', to: '/migracao' }
   ],
   linksExternos: [
     { rotulo: 'Portal do Governo', href: 'https://www.pe.gov.br/' },

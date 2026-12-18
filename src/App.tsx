@@ -8,6 +8,8 @@ import { NaoEncontrada } from '@/pages/NaoEncontrada';
 const Componentes = lazy(() =>
   import('@/pages/Componentes').then((m) => ({ default: m.Componentes }))
 );
+const Skills = lazy(() => import('@/pages/Skills').then((m) => ({ default: m.Skills })));
+const Migracao = lazy(() => import('@/pages/Migracao').then((m) => ({ default: m.Migracao })));
 
 export function App() {
   return (
@@ -16,6 +18,8 @@ export function App() {
         <Route index element={<Home />} />
         {/* O /* segura os links dos exemplos (menus, breadcrumb) dentro do catálogo */}
         <Route path="/componentes/*" element={<Componentes />} />
+        <Route path="/skills" element={<Skills />} />
+        <Route path="/migracao" element={<Migracao />} />
         <Route path="*" element={<NaoEncontrada />} />
       </Route>
     </Routes>
