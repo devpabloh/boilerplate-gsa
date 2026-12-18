@@ -18,6 +18,7 @@ import { DialogDemo } from './DialogDemo';
 import { BottomSheetDemo } from './BottomSheetDemo';
 import { DropdownMenuDemo } from './DropdownMenuDemo';
 import { ContextMenuDemo } from './ContextMenuDemo';
+import { MenubarDemo } from './MenubarDemo';
 
 // Um exemplo por componente. Para incluir um novo, crie o arquivo em src/demos/ e acrescente aqui.
 const demos: { titulo: string; Exemplo: () => React.ReactNode }[] = [
@@ -39,7 +40,8 @@ const demos: { titulo: string; Exemplo: () => React.ReactNode }[] = [
   { titulo: 'Dialog', Exemplo: DialogDemo },
   { titulo: 'Bottom Sheet', Exemplo: BottomSheetDemo },
   { titulo: 'Dropdown Menu', Exemplo: DropdownMenuDemo },
-  { titulo: 'Context Menu', Exemplo: ContextMenuDemo }
+  { titulo: 'Context Menu', Exemplo: ContextMenuDemo },
+  { titulo: 'Menubar', Exemplo: MenubarDemo }
 ];
 
 export function Demos() {
