@@ -162,6 +162,27 @@
       transform: translate(25%, 15%) scale(1.2);
     }
   }
+
+  /* AnimatedList: abre a altura do item novo. O recorte só existe durante a animação,
+     para não cortar o contorno de foco e a sombra depois */
+  --animate-abrir-item: abrir-item 300ms cubic-bezier(0.32, 0.72, 0, 1);
+  --animate-recortar: recortar 300ms;
+  @keyframes abrir-item {
+    from {
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transform: translateY(-0.5rem);
+    }
+    to {
+      grid-template-rows: 1fr;
+    }
+  }
+  @keyframes recortar {
+    from,
+    to {
+      overflow: hidden;
+    }
+  }
 }
 
 :root {
