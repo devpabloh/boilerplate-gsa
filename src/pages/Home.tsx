@@ -148,6 +148,33 @@ export function Home() {
         </Container>
       </section>
 
+      <section aria-labelledby="padrao-oficial" className="border-t border-contorno">
+        <Container className="py-12 lg:py-16">
+          <div className="mb-6 max-w-prose space-y-2">
+            <Text variant="secao" id="padrao-oficial">
+              Padrão oficial da SETD
+            </Text>
+            <Text>
+              Este boilerplate segue as cores e medidas do Padrão Digital de Pernambuco, com
+              componentes próprios. Na dúvida, vale o que está nas fontes oficiais.
+            </Text>
+          </div>
+          <ul className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+            {site.padraoOficial.map((l) => (
+              <li key={l.href} className="space-y-1">
+                <a
+                  href={l.href}
+                  className="inline-flex min-h-6 items-center rounded-[4px] font-bold text-link underline underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco"
+                >
+                  {l.rotulo}
+                </a>
+                <Text variant="apoio">{l.texto}</Text>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
       <section aria-labelledby="ja-tem" className="bg-superficie-alt">
         <Container className="flex flex-col gap-6 py-12 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-prose space-y-2">

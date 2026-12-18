@@ -1,4 +1,4 @@
-import { Alert, AlertDescription, AlertTitle } from '@/components/Alert';
+import { Alert, AlertAction, AlertDescription, AlertTitle } from '@/components/Alert';
 import { buttonVariants } from '@/components/Button/estilos';
 import { ButtonLink } from '@/components/ButtonLink';
 import { CodeBlock } from '@/components/CodeBlock';
@@ -112,6 +112,19 @@ export function Migracao() {
             Este boilerplate usa as cores e medidas oficiais da SETD, mas com componentes próprios.
             Se o seu órgão exigir a biblioteca oficial, use a skill sem este boilerplate.
           </AlertDescription>
+          <AlertAction>
+            {site.padraoOficial
+              .filter((l) => l.principal)
+              .map((l) => (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  className="inline-flex min-h-6 items-center rounded-[4px] text-apoio font-medium text-conteudo underline underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco"
+                >
+                  {l.rotulo}
+                </a>
+              ))}
+          </AlertAction>
         </Alert>
       </section>
 

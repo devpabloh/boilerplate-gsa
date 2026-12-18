@@ -11,7 +11,7 @@ export function Footer() {
   return (
     <footer className="bg-institucional text-sobre-marca">
       <Container className="py-10">
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr]">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr]">
           <div className="space-y-2 sm:col-span-2 lg:col-span-1">
             <p className="text-subtitulo font-bold">{site.nome}</p>
             <p className="max-w-sm text-apoio">{site.descricao}</p>
@@ -29,6 +29,23 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
+            </ul>
+          </nav>
+
+          <nav aria-labelledby="rodape-padrao">
+            <h2 id="rodape-padrao" className="mb-2 text-apoio font-bold">
+              Padrão da SETD
+            </h2>
+            <ul className="space-y-1">
+              {site.padraoOficial
+                .filter((item) => item.principal)
+                .map((item) => (
+                  <li key={item.href}>
+                    <a href={item.href} className={linkEstilo}>
+                      {item.rotulo}
+                    </a>
+                  </li>
+                ))}
             </ul>
           </nav>
 
