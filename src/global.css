@@ -65,6 +65,8 @@
   --animate-esmaecer: esmaecer 150ms ease-out;
   --animate-surgir: surgir 150ms ease-out;
   --animate-subir: subir 250ms cubic-bezier(0.32, 0.72, 0, 1);
+  /* Barra de progresso sem valor conhecido */
+  --animate-vaivem: vaivem 1.5s ease-in-out infinite;
 
   @keyframes esmaecer {
     from {
@@ -80,6 +82,14 @@
   @keyframes subir {
     from {
       transform: translateY(100%);
+    }
+  }
+  @keyframes vaivem {
+    from {
+      left: -33%;
+    }
+    to {
+      left: 100%;
     }
   }
 }

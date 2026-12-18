@@ -42,6 +42,7 @@ import { InputOTPDemo } from './InputOTPDemo';
 import { SeparatorDemo } from './SeparatorDemo';
 import { KbdDemo } from './KbdDemo';
 import { SpinnerDemo } from './SpinnerDemo';
+import { ProgressDemo } from './ProgressDemo';
 
 // Um exemplo por componente. Para incluir um novo, crie o arquivo em src/demos/ e acrescente aqui.
 const demos: { titulo: string; Exemplo: () => React.ReactNode }[] = [
@@ -87,7 +88,8 @@ const demos: { titulo: string; Exemplo: () => React.ReactNode }[] = [
   { titulo: 'Input OTP', Exemplo: InputOTPDemo },
   { titulo: 'Separator', Exemplo: SeparatorDemo },
   { titulo: 'Kbd', Exemplo: KbdDemo },
-  { titulo: 'Spinner', Exemplo: SpinnerDemo }
+  { titulo: 'Spinner', Exemplo: SpinnerDemo },
+  { titulo: 'Progress', Exemplo: ProgressDemo }
 ];
 
 export function Demos() {
