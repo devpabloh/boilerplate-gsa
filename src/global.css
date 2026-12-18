@@ -140,6 +140,17 @@
       transform: translateX(-100%);
     }
   }
+
+  /* AnimatedBeam: um traço de 20% do caminho, do começo ao fim */
+  --animate-feixe: feixe 3s linear infinite both;
+  @keyframes feixe {
+    from {
+      stroke-dashoffset: 20;
+    }
+    to {
+      stroke-dashoffset: -100;
+    }
+  }
 }
 
 :root {
