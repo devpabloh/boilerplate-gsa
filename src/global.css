@@ -67,6 +67,10 @@
   --animate-subir: subir 250ms cubic-bezier(0.32, 0.72, 0, 1);
   /* Barra de progresso sem valor conhecido */
   --animate-vaivem: vaivem 1.5s ease-in-out infinite;
+  /* Sheet: entra pela borda escolhida */
+  --animate-da-direita: da-direita 250ms cubic-bezier(0.32, 0.72, 0, 1);
+  --animate-da-esquerda: da-esquerda 250ms cubic-bezier(0.32, 0.72, 0, 1);
+  --animate-do-topo: do-topo 250ms cubic-bezier(0.32, 0.72, 0, 1);
   /* Accordion: a altura vem do Radix (--radix-accordion-content-height) */
   --animate-expandir: expandir 200ms ease-out;
   --animate-recolher: recolher 200ms ease-out;
@@ -101,6 +105,21 @@
     }
     to {
       height: 0;
+    }
+  }
+  @keyframes da-direita {
+    from {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes da-esquerda {
+    from {
+      transform: translateX(-100%);
+    }
+  }
+  @keyframes do-topo {
+    from {
+      transform: translateY(-100%);
     }
   }
   @keyframes vaivem {
