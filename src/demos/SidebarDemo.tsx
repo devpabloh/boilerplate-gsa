@@ -31,24 +31,24 @@ export function SidebarDemo() {
         />
         <SidebarContent>
           <SidebarGroup label="Geral">
-            <SidebarItem to="/" end icon={LayoutDashboard}>
+            <SidebarItem to="/componentes" end icon={LayoutDashboard}>
               Painel
             </SidebarItem>
-            <SidebarItem to="/maquinas" icon={Server} count={3}>
+            <SidebarItem to="/componentes/maquinas" icon={Server} count={3}>
               Máquinas virtuais
             </SidebarItem>
-            <SidebarItem to="/relatorios" icon={FileText}>
+            <SidebarItem to="/componentes/relatorios" icon={FileText}>
               Relatórios
             </SidebarItem>
           </SidebarGroup>
           <SidebarGroup label="Administração">
-            <SidebarItem to="/equipe" icon={Users}>
+            <SidebarItem to="/componentes/equipe" icon={Users}>
               Equipe
             </SidebarItem>
           </SidebarGroup>
         </SidebarContent>
         <SidebarFooter>
-          <SidebarItem to="/configuracoes" icon={Settings}>
+          <SidebarItem to="/componentes/configuracoes" icon={Settings}>
             Configurações
           </SidebarItem>
         </SidebarFooter>

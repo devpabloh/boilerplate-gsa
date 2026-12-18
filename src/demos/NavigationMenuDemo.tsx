@@ -9,18 +9,22 @@ import {
 
 const servicos = [
   {
-    to: '/servicos/maquinas',
+    to: '/componentes/servicos/maquinas',
     titulo: 'Máquinas virtuais',
     descricao: 'Peça, renove e desligue máquinas.'
   },
   {
-    to: '/servicos/dominios',
+    to: '/componentes/servicos/dominios',
     titulo: 'Domínios',
     descricao: 'Endereços .pe.gov.br e certificados.'
   },
-  { to: '/servicos/backup', titulo: 'Backup', descricao: 'Rotinas e restauração de dados.' },
   {
-    to: '/servicos/banco',
+    to: '/componentes/servicos/backup',
+    titulo: 'Backup',
+    descricao: 'Rotinas e restauração de dados.'
+  },
+  {
+    to: '/componentes/servicos/banco',
     titulo: 'Banco de dados',
     descricao: 'PostgreSQL e SQL Server gerenciados.'
   }
@@ -31,7 +35,7 @@ export function NavigationMenuDemo() {
     <NavigationMenu aria-label="Navegação principal">
       <NavigationMenuList>
         <NavigationMenuItem>
-          <NavigationMenuLink to="/">Início</NavigationMenuLink>
+          <NavigationMenuLink to="/componentes/inicio">Início</NavigationMenuLink>
         </NavigationMenuItem>
         <NavigationMenuItem>
           <NavigationMenuTrigger>Serviços</NavigationMenuTrigger>
@@ -48,10 +52,10 @@ export function NavigationMenuDemo() {
           </NavigationMenuContent>
         </NavigationMenuItem>
         <NavigationMenuItem>
-          <NavigationMenuLink to="/projetos">Projetos</NavigationMenuLink>
+          <NavigationMenuLink to="/componentes/projetos">Projetos</NavigationMenuLink>
         </NavigationMenuItem>
         <NavigationMenuItem>
-          <NavigationMenuLink to="/ajuda">Ajuda</NavigationMenuLink>
+          <NavigationMenuLink to="/componentes/ajuda">Ajuda</NavigationMenuLink>
         </NavigationMenuItem>
       </NavigationMenuList>
     </NavigationMenu>
