@@ -1,0 +1,39 @@
+{
+  // Formatação: o Prettier formata ao salvar, com as regras do .prettierrc
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSave": true,
+  "prettier.requireConfig": true,
+  "[typescript]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "[typescriptreact]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "[javascript]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "[json]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "[jsonc]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "[tailwindcss]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+
+  // ESLint: corrige ao salvar (com Ctrl+S) o que dá para corrigir sozinho
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  },
+
+  // Arquivos: fim de linha igual ao do Prettier, também no Windows
+  "files.eol": "\n",
+  "files.insertFinalNewline": true,
+  "files.trimTrailingWhitespace": true,
+  "[markdown]": { "files.trimTrailingWhitespace": false },
+
+  // Tailwind: reconhece @theme e @layer no CSS e sugere classes dentro de cn() e cva()
+  "files.associations": { "*.css": "tailwindcss" },
+  "tailwindCSS.experimental.configFile": "src/global.css",
+  "tailwindCSS.classFunctions": ["cn", "cva"],
+  "editor.quickSuggestions": { "strings": "on" },
+
+  // TypeScript: a versão do projeto, não a do VS Code, e imports com @/
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "typescript.preferences.importModuleSpecifier": "non-relative",
+
+  // Busca sem arquivos gerados
+  "search.exclude": {
+    "dist": true,
+    "package-lock.json": true
+  }
+}
