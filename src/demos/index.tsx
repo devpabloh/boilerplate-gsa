@@ -17,6 +17,7 @@ import { PaginationDemo } from './PaginationDemo';
 import { DialogDemo } from './DialogDemo';
 import { BottomSheetDemo } from './BottomSheetDemo';
 import { DropdownMenuDemo } from './DropdownMenuDemo';
+import { ContextMenuDemo } from './ContextMenuDemo';
 
 // Um exemplo por componente. Para incluir um novo, crie o arquivo em src/demos/ e acrescente aqui.
 const demos: { titulo: string; Exemplo: () => React.ReactNode }[] = [
@@ -37,7 +38,8 @@ const demos: { titulo: string; Exemplo: () => React.ReactNode }[] = [
   { titulo: 'Pagination', Exemplo: PaginationDemo },
   { titulo: 'Dialog', Exemplo: DialogDemo },
   { titulo: 'Bottom Sheet', Exemplo: BottomSheetDemo },
-  { titulo: 'Dropdown Menu', Exemplo: DropdownMenuDemo }
+  { titulo: 'Dropdown Menu', Exemplo: DropdownMenuDemo },
+  { titulo: 'Context Menu', Exemplo: ContextMenuDemo }
 ];
 
 export function Demos() {
