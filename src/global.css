@@ -133,6 +133,12 @@
 }
 
 :root {
+  /* Séries de gráfico, nesta ordem (nunca cicladas). Validadas pela skill dataviz no fundo
+     #f8fafc: distinguíveis por daltônicos entre todos os pares. Laranja e verde-água ficam
+     abaixo de 3:1 no claro, por isso o Chart sempre tem rótulo direto e tabela. Máximo 3. */
+  --grafico-1: #257de0;
+  --grafico-2: #f47230;
+  --grafico-3: #00b894;
   --foco: var(--color-light-blue-default);
   --root-font-size: 100%;
 
@@ -145,6 +151,10 @@
 }
 
 .dark {
+  /* Mesmos tons, um passo ajustado para o fundo escuro (#28282d): todos acima de 3:1 */
+  --grafico-1: #338ced;
+  --grafico-2: #e76624;
+  --grafico-3: #00a888;
   /* Controles nativos (lista do select, calendário do input date, barras de rolagem) no escuro */
   color-scheme: dark;
   --foco: var(--color-light-blue-softer);
