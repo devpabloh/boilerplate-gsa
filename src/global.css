@@ -132,6 +132,14 @@
       left: 100%;
     }
   }
+
+  /* LogoCarousel: duas listas iguais, cada uma anda a própria largura */
+  --animate-faixa: faixa 30s linear infinite;
+  @keyframes faixa {
+    to {
+      transform: translateX(-100%);
+    }
+  }
 }
 
 :root {
