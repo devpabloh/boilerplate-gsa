@@ -11,7 +11,6 @@ import {
   CommandList,
   CommandSeparator
 } from '@/components/Command';
-import { KbdGroup } from '@/components/Kbd';
 import { Text } from '@/components/Text';
 
 export function CommandDemo() {
@@ -62,12 +61,13 @@ export function CommandDemo() {
     <div className="grid gap-6 lg:grid-cols-2">
       <div className="space-y-3">
         <Button variant="outline" onClick={() => setAberto(true)}>
-          Abrir paleta <KbdGroup keys={['Ctrl', 'K']} />
+          Abrir janela de busca
         </Button>
         <Text variant="apoio" role="status">
           {ultimo && `Escolhido: ${ultimo}`}
         </Text>
-        <CommandDialog open={aberto} onOpenChange={setAberto}>
+        {/* Sem atalho: nesta página, o Ctrl+K é do exemplo CommandPalette */}
+        <CommandDialog open={aberto} onOpenChange={setAberto} shortcut={false}>
           <CommandInput placeholder="Buscar página ou ação..." />
           <CommandList>{itens}</CommandList>
         </CommandDialog>
