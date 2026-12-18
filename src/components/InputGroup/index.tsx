@@ -27,7 +27,8 @@ export function InputGroupInput({ className, ...props }: React.ComponentProps<'i
     <input
       {...ligado}
       className={cn(
-        'h-full min-w-0 flex-1 bg-transparent px-4 text-corpo outline-none placeholder:text-placeholder disabled:cursor-not-allowed',
+        // w-0 + flex-1: ocupa o que sobra, sem a largura mínima intrínseca do input (~20 caracteres)
+        'h-full w-0 min-w-0 flex-1 bg-transparent px-4 text-corpo outline-none placeholder:text-placeholder disabled:cursor-not-allowed',
         // Sem padding do lado em que há um complemento
         'not-first:pl-0 not-last:pr-0',
         className
