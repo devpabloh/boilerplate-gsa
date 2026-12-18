@@ -5,6 +5,7 @@ import { Search } from 'lucide-react';
 import { Icon } from '@/components/Icons';
 import { cn } from '@/utils/cn';
 import { normalizar } from '@/utils/normalizar';
+import { rolarSoNaLista } from './rolagem';
 
 // Lista com busca e navegação por teclado: paleta de comandos (Ctrl+K), busca global.
 // Setas movem, Enter escolhe, Esc fecha. A busca ignora acentos e maiúsculas
@@ -54,9 +55,13 @@ export function CommandEmpty({ className, ...props }: React.ComponentProps<typeo
   );
 }
 
-export function CommandGroup({ className, ...props }: React.ComponentProps<typeof Cmdk.Group>) {
+export function CommandGroup({
+  className,
+  ...props
+}: Omit<React.ComponentProps<typeof Cmdk.Group>, 'ref'>) {
   return (
     <Cmdk.Group
+      ref={(el) => rolarSoNaLista(el?.querySelector<HTMLElement>('[cmdk-group-heading]') ?? null)}
       className={cn(
         '[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pt-2 [&_[cmdk-group-heading]]:pb-1 [&_[cmdk-group-heading]]:text-legenda [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:text-conteudo-sec',
         className
@@ -66,9 +71,13 @@ export function CommandGroup({ className, ...props }: React.ComponentProps<typeo
   );
 }
 
-export function CommandItem({ className, ...props }: React.ComponentProps<typeof Cmdk.Item>) {
+export function CommandItem({
+  className,
+  ...props
+}: Omit<React.ComponentProps<typeof Cmdk.Item>, 'ref'>) {
   return (
     <Cmdk.Item
+      ref={rolarSoNaLista}
       className={cn(
         // Destaque com o azul cheio, como nos menus: o suave quase não aparece
         'group flex min-h-10 cursor-pointer items-center gap-3 rounded-[6px] px-3 py-2 text-apoio select-none [&_svg]:size-4 [&_svg]:shrink-0',
