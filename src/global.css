@@ -169,6 +169,50 @@
    * ScrollArea: barra fina com as medidas da rolagem do menu lateral da SETD (8px, cantos de 4px).
    * A cor é a da borda de campo, com 3:1 ou mais nos dois temas.
    */
+  /* Code Block: cores do realce (sugar-high) vindas da paleta da SETD.
+     Contraste medido contra o fundo do bloco, todos acima de 4,5:1 */
+  .code-block {
+    --codigo-fundo: var(--color-light-gray-softer);
+    --sh-keyword: var(--color-light-red-default);
+    --sh-string: var(--color-light-green-default);
+    --sh-class: var(--color-light-blue-default);
+    --sh-entity: var(--color-light-blue-default);
+    --sh-property: var(--color-light-blue-strong);
+    --sh-identifier: var(--color-light-gray-strong);
+    --sh-jsxliterals: var(--color-light-gray-strong);
+    --sh-sign: var(--color-light-gray-default);
+    --sh-comment: var(--color-light-gray-default);
+  }
+  .dark .code-block {
+    --codigo-fundo: var(--color-dark-gray-default);
+    --sh-keyword: var(--color-dark-red-softest);
+    --sh-string: var(--color-dark-green-softest);
+    --sh-class: var(--color-light-yellow-soft);
+    --sh-entity: var(--color-light-blue-softer);
+    --sh-property: var(--color-light-blue-softer);
+    --sh-identifier: var(--color-light-gray-softer);
+    --sh-jsxliterals: var(--color-light-gray-softer);
+    --sh-sign: var(--color-light-gray-soft);
+    --sh-comment: var(--color-light-gray-soft);
+  }
+  .code-block .sh__token--comment {
+    font-style: italic;
+  }
+  /* Números de linha por contador de CSS: não entram na seleção nem na cópia */
+  .code-block[data-linhas] code {
+    counter-reset: linha;
+  }
+  .code-block[data-linhas] .sh__line::before {
+    counter-increment: linha;
+    content: counter(linha);
+    display: inline-block;
+    width: 2.5ch;
+    margin-right: 2ch;
+    text-align: right;
+    color: var(--sh-comment);
+    user-select: none;
+  }
+
   .scroll-area {
     scrollbar-width: thin; /* Chrome, Edge e Firefox */
     scrollbar-color: var(--borda-campo) transparent;

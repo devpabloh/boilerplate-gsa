@@ -12,6 +12,7 @@ import { MarkerDemo } from './MarkerDemo';
 import { BubbleDemo } from './BubbleDemo';
 import { MessageDemo } from './MessageDemo';
 import { MessageScrollerDemo } from './MessageScrollerDemo';
+import { CodeBlockDemo } from './CodeBlockDemo';
 
 // Um exemplo por componente. Para incluir um novo, crie o arquivo em src/demos/ e acrescente aqui.
 const demos: { titulo: string; Exemplo: () => React.ReactNode }[] = [
@@ -27,7 +28,8 @@ const demos: { titulo: string; Exemplo: () => React.ReactNode }[] = [
   { titulo: 'Marker', Exemplo: MarkerDemo },
   { titulo: 'Bubble', Exemplo: BubbleDemo },
   { titulo: 'Message', Exemplo: MessageDemo },
-  { titulo: 'Message Scroller', Exemplo: MessageScrollerDemo }
+  { titulo: 'Message Scroller', Exemplo: MessageScrollerDemo },
+  { titulo: 'Code Block', Exemplo: CodeBlockDemo }
 ];
 
 export function Demos() {
