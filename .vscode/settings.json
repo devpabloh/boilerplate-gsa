@@ -28,8 +28,8 @@
   "editor.quickSuggestions": { "strings": "on" },
 
   // TypeScript: a versão do projeto, não a do VS Code, e imports com @/
-  "typescript.tsdk": "node_modules/typescript/lib",
-  "typescript.preferences.importModuleSpecifier": "non-relative",
+  "js/ts.tsdk.path": "node_modules/typescript/lib",
+  "js/ts.preferences.importModuleSpecifier": "non-relative",
 
   // Busca sem arquivos gerados
   "search.exclude": {
