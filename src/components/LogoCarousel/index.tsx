@@ -107,7 +107,7 @@ export function LogoCarousel({
         dir="ltr"
         onFocus={(e) => e.target.matches(':focus-visible') && setFocado(e.target)}
         onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setFocado(null)}
-        className="group flex min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]"
+        className="group relative flex min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]"
       >
         <ul className={lista} style={estilo}>
           {logos.map((logo) => (
