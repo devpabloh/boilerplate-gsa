@@ -1,33 +1,7 @@
-import { cva, type VariantProps } from 'class-variance-authority';
+import type { VariantProps } from 'class-variance-authority';
 import { Spinner } from '@/components/Spinner';
 import { cn } from '@/utils/cn';
-
-const buttonVariants = cva(
-  'inline-flex cursor-pointer items-center justify-center gap-2 rounded-campo font-medium transition-colors ' +
-    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco ' +
-    'disabled:cursor-not-allowed disabled:opacity-50',
-  {
-    variants: {
-      // `enabled:hover:` para o botão desabilitado não reagir ao mouse
-      variant: {
-        primary: 'bg-marca text-sobre-marca enabled:hover:bg-marca-forte',
-        outline:
-          'border border-marca bg-transparent text-link enabled:hover:bg-marca-forte enabled:hover:text-sobre-marca',
-        danger: 'bg-perigo text-sobre-marca enabled:hover:bg-perigo-forte',
-        ghost: 'bg-transparent text-link enabled:hover:bg-marca-suave'
-      },
-      size: {
-        sm: 'h-8 px-3 text-xs',
-        md: 'h-10 px-4 text-sm',
-        lg: 'h-12 px-8 text-base'
-      }
-    },
-    defaultVariants: {
-      variant: 'primary',
-      size: 'md'
-    }
-  }
-);
+import { buttonVariants } from './estilos';
 
 type ButtonProps = React.ComponentProps<'button'> &
   VariantProps<typeof buttonVariants> & {
