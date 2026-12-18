@@ -53,6 +53,7 @@ import { SheetDemo } from './SheetDemo';
 import { DrawerDemo } from './DrawerDemo';
 import { ToastDemo } from './ToastDemo';
 import { CommandDemo } from './CommandDemo';
+import { CalendarDemo } from './CalendarDemo';
 
 // Um exemplo por componente. Para incluir um novo, crie o arquivo em src/demos/ e acrescente aqui.
 const demos: { titulo: string; Exemplo: () => React.ReactNode }[] = [
@@ -109,7 +110,8 @@ const demos: { titulo: string; Exemplo: () => React.ReactNode }[] = [
   { titulo: 'Sheet', Exemplo: SheetDemo },
   { titulo: 'Drawer', Exemplo: DrawerDemo },
   { titulo: 'Toast', Exemplo: ToastDemo },
-  { titulo: 'Command', Exemplo: CommandDemo }
+  { titulo: 'Command', Exemplo: CommandDemo },
+  { titulo: 'Calendar', Exemplo: CalendarDemo }
 ];
 
 export function Demos() {

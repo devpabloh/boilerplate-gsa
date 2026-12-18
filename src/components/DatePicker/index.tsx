@@ -1,9 +1,9 @@
 import { useId, useState } from 'react';
-import { DayPicker } from 'react-day-picker';
-import { ptBR } from 'react-day-picker/locale';
 import { Popover } from 'radix-ui';
 import { CalendarDays, CircleAlert } from 'lucide-react';
+import { Calendar } from '@/components/Calendar';
 import { Icon } from '@/components/Icons';
+import { painelEstilo } from '@/components/Popover/estilos';
 import { cn } from '@/utils/cn';
 import { formatarData, lerData, mascararData } from '@/utils/datas';
 
@@ -21,9 +21,6 @@ type DatePickerProps = {
   disabled?: boolean;
   className?: string;
 };
-
-const botaoNav =
-  'inline-flex size-9 cursor-pointer items-center justify-center rounded-campo text-link hover:bg-superficie-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco disabled:cursor-not-allowed disabled:opacity-40';
 
 /**
  * Campo de data: digita dd/mm/aaaa (as barras entram sozinhas) ou escolhe no calendário.
@@ -120,11 +117,10 @@ export function DatePicker({
             align="start"
             sideOffset={4}
             aria-label={`Calendário: ${label}`}
-            className="z-50 rounded-cartao border border-contorno-suave bg-superficie p-3 text-conteudo shadow-media data-[state=open]:animate-surgir motion-reduce:animate-none dark:border-contorno"
+            className={cn(painelEstilo, 'p-3')}
           >
-            <DayPicker
+            <Calendar
               mode="single"
-              locale={ptBR}
               selected={value}
               defaultMonth={value ?? max ?? undefined}
               onSelect={(data) => {
@@ -139,35 +135,6 @@ export function DatePicker({
               )}
               captionLayout="dropdown"
               autoFocus
-              classNames={{
-                root: 'relative',
-                months: 'flex flex-col',
-                month: 'flex flex-col gap-3',
-                month_caption: 'flex h-9 items-center pr-20',
-                caption_label: 'flex items-center gap-1 text-apoio font-semibold capitalize',
-                dropdowns: 'flex items-center gap-2',
-                dropdown_root:
-                  'relative inline-flex h-9 items-center rounded-campo border border-borda-campo px-2 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-foco',
-                dropdown: 'absolute inset-0 cursor-pointer opacity-0',
-                nav: 'absolute top-0 right-0 flex gap-1',
-                button_previous: botaoNav,
-                button_next: botaoNav,
-                chevron: 'size-4 fill-current',
-                month_grid: 'border-collapse',
-                weekdays: 'flex',
-                weekday: 'w-10 pb-1 text-legenda font-medium text-conteudo-sec',
-                week: 'flex',
-                // Largura fixa: os dias escondidos do mês vizinho são células vazias e sumiriam no flex
-                day: 'w-10 p-0 text-center',
-                day_button:
-                  'size-10 cursor-pointer rounded-campo text-apoio tabular-nums hover:bg-superficie-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foco',
-                selected:
-                  '[&>button]:bg-marca [&>button]:text-sobre-marca [&>button]:hover:bg-marca-forte',
-                today: '[&>button]:font-bold [&>button]:underline [&>button]:underline-offset-4',
-                outside: 'text-conteudo-sec',
-                disabled:
-                  '[&>button]:cursor-not-allowed [&>button]:opacity-40 [&>button]:hover:bg-transparent'
-              }}
             />
           </Popover.Content>
         </Popover.Portal>
