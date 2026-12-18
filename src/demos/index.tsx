@@ -59,6 +59,7 @@ import { ChartDemo } from './ChartDemo';
 import { DirectionDemo } from './DirectionDemo';
 import { SidebarDemo } from './SidebarDemo';
 import { TypographyDemo } from './TypographyDemo';
+import { SpotlightCardDemo } from './SpotlightCardDemo';
 import { TiltCardDemo } from './TiltCardDemo';
 import { LogoCarouselDemo } from './LogoCarouselDemo';
 
@@ -125,7 +126,8 @@ const demos: { titulo: string; Exemplo: () => React.ReactNode }[] = [
   { titulo: 'Sidebar', Exemplo: SidebarDemo },
   { titulo: 'Typography', Exemplo: TypographyDemo },
   { titulo: 'LogoCarousel', Exemplo: LogoCarouselDemo },
-  { titulo: 'TiltCard', Exemplo: TiltCardDemo }
+  { titulo: 'TiltCard', Exemplo: TiltCardDemo },
+  { titulo: 'SpotlightCard', Exemplo: SpotlightCardDemo }
 ];
 
 export function Demos() {
